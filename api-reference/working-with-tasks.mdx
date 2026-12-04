@@ -36,7 +36,7 @@ If you send a time of day, like `2026-03-15T23:30:00Z`, elean converts it to a d
 
 Use [List members](/api-reference/members/list-members) for user IDs and [List labels](/api-reference/labels/list-labels) for label IDs. Labels must be available in the task's project.
 
-A task can have up to 5 assignees. More than one assignee requires a plan with multiple assignees; on other plans the request returns `402`.
+A task can have up to 5 assignees, and they must be members of the project.
 
 On update, `assigneeIds` and `labelIds` **replace** the current list. Send `[]` to clear it.
 

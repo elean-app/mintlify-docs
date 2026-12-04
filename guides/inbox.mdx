@@ -1,0 +1,114 @@
+---
+title: "Inbox"
+sidebarTitle: "Inbox"
+description: "Catch up on what changed on your tasks, mark notifications as read, and choose which ones you get by email."
+icon: "inbox"
+---
+
+The Inbox collects your notifications: tasks assigned to you, comments, status and priority changes, mentions, due date reminders and more. It opens in the side dock next to the page you're on, so you can open a task, read it, and move on to the next notification without leaving the list.
+
+<Frame>
+  <img src="/images/guides/mi-inbox.webp" alt="The Inbox open in the side dock on the All tab, with a task row expanded to show its comment and status change, a bulk move row, and keyboard hints at the bottom" />
+</Frame>
+
+## Open the Inbox
+
+Click **Inbox** in the sidebar. The badge next to it shows how many unread rows you have. Click **Inbox** again, or click the close button in the dock, to hide it. **Esc** also closes it.
+
+You can also go to `/inbox` in your workspace, for example from a bookmark. That page opens the Inbox in the dock and waits for you to pick a notification.
+
+On a wide screen the Inbox sits beside the page. On a narrower window it covers the page, and opening a task hands the screen over to the task.
+
+## How notifications are grouped
+
+The Inbox shows one row per task, not one row per event. The row shows the task key and title, who did the latest thing and what it was. A **+1**, **+2** and so on means more events on the same task. Select the row to see all of them.
+
+When one person moves three or more tasks to the same status within a few minutes, for example during a release, you get a single row like **Moved 4 tasks to Done**. Click it to expand the list of tasks.
+
+## Notification types
+
+| Notification | When you get it |
+| --- | --- |
+| **Assigned to you** | Someone assigns you to a task |
+| **New comment** | Someone comments on a task you follow, or replies to a comment |
+| **Status changed** | A task's status changes |
+| **Priority changed** | A task's priority changes |
+| **Task updated** | A task's title, description, due date, labels or cycle changes |
+| **New task created** | A task is created in one of your projects |
+| **Task due soon** | A task's due date reminder fires |
+| **You were mentioned** | Someone mentions you in a comment or task |
+| **Added to project** / **Removed from project** | Someone adds you to a project or removes you from it |
+| **Added to workspace** | Someone adds you to a workspace |
+
+When a notification comes from an API key or an automation, elean shows **Someone** as the person.
+
+Due date reminders are set up per project in **Project settings → Due Date Reminders**. See [Projects](/guides/projects).
+
+## Unread and All
+
+The Inbox has two tabs:
+
+- **Unread** shows only rows with something you haven't read. This is where the Inbox opens.
+- **All** shows everything, read or not.
+
+Unread rows have a dot on the avatar. Opening a task doesn't mark its notifications as read. You decide when you're done with a row.
+
+## Mark notifications as read
+
+- To mark one row as read, hover over it and click **Mark as read**, or select it and press **E**.
+- To mark everything as read, click **Mark all as read** at the top of the Inbox.
+
+On a wide screen, when you mark the selected row as read, the Inbox opens the next one, so you can work through the queue from the keyboard.
+
+## Open a task from a notification
+
+Click a row to open its task. On a wide screen the task opens beside the Inbox, and the row stays selected.
+
+| Key | Action |
+| --- | --- |
+| **J** | Select the next row (or the first one) |
+| **K** | Select the previous row |
+| **E** | Mark the selected row as read |
+| **Esc** | Close the Inbox |
+
+The shortcuts don't fire while you're typing or while a dialog is open.
+
+## Search the Inbox
+
+Type in **Search by task, key or person** to filter the list. It matches the task title, the task key (like `WEB-101`) and the name of the person who triggered the notification. Search works on the tab you're on.
+
+## Choose which notifications you get
+
+Each notification type can reach you in the app, by email, both, or not at all.
+
+<Steps>
+  <Step title="Open Notification settings">
+    Click **Notification settings** (the gear) at the top of the Inbox. You can also click your name at the bottom of the sidebar and choose **Notifications**.
+  </Step>
+  <Step title="Pick a channel for each type">
+    For each notification, choose **Email**, **In-app**, **Both** or **Off**.
+  </Step>
+  <Step title="Save">
+    Click **Save Changes**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/guides/mi-notification-settings.webp" alt="Notification settings with Email, In-app, Both and Off for each task notification and for mentions" />
+</Frame>
+
+The settings are grouped like this:
+
+| Section | Settings |
+| --- | --- |
+| **Task Notifications** | **Task Assigned**, **Task Comment**, **Task Status Changed**, **Task Priority Changed**, **Task Created**, **Task Updated**, **Due Date Reminder** |
+| **Mentions** | **Mentions** |
+| **Project Notifications** | **Project Members**, **Workspace Members** |
+
+**Task Comment** also covers replies to comments.
+
+These settings are personal. They apply to you only, not to the rest of your workspace.
+
+### How email notifications arrive
+
+elean doesn't send one email per event. Task notifications are collected for a couple of minutes and sent together, so a burst of changes arrives as one email. Due date reminders are the exception: they're sent right away.

@@ -11,18 +11,24 @@ elean can send task events as signed JSON payloads to any HTTP endpoint you cont
 
 <Steps>
   <Step title="Open Integrations">
-    Go to **Workspace Settings → Integrations** and find the **Custom Webhook** card.
+    Go to **Workspace Settings → Integrations** and find the **Custom webhook** card.
   </Step>
   <Step title="Configure the endpoint">
-    Click **Connect** and enter the **Endpoint URL** that should receive POST requests. elean generates a **Signing Secret** for you — use it to verify incoming requests.
+    Click **Connect** and enter the **Endpoint URL** that should receive POST requests. elean generates a **Signing secret** for you — use it to verify incoming requests.
   </Step>
   <Step title="Optional settings">
-    Set **Max retry attempts** (1–10, default 5) and any **custom headers** to include on every request.
+    Rename the connection, limit it to chosen projects (it covers all projects by default), and set **Max retry attempts** (1–10, default 5).
   </Step>
   <Step title="Choose events">
-    Select which events should be sent to that endpoint. You can change this at any time.
+    Select which **Events** should be sent to that endpoint, then click **Add**. You can change this at any time from **Edit** in the connection's **⋯** menu.
   </Step>
 </Steps>
+
+<Frame>
+  <img src="/images/guides/im-webhook.webp" alt="Workspace Settings, Integrations, Custom webhook: the new connection form with endpoint URL, signing secret, max retry attempts and event checkboxes" />
+</Frame>
+
+You need the **Manage integrations** permission to add or change webhooks. **Delivery history** in the connection's **⋯** menu shows each event sent and whether it was delivered.
 
 ## Payload
 
@@ -64,12 +70,12 @@ Requests include these headers:
 
 | Header | Description |
 | --- | --- |
-| `X-Elean-Signature` | HMAC SHA-256 of the raw request body, signed with your Signing Secret |
+| `X-Elean-Signature` | HMAC SHA-256 of the raw request body, signed with your signing secret |
 | `X-Elean-Event` | The event name, e.g. `task.created` |
 
 ### Verifying the signature
 
-Compute an HMAC SHA-256 of the raw request body using your Signing Secret, and compare it (constant-time) to the `X-Elean-Signature` header:
+Compute an HMAC SHA-256 of the raw request body using your signing secret, and compare it (constant-time) to the `X-Elean-Signature` header:
 
 ```js
 import { createHmac, timingSafeEqual } from "crypto";
@@ -107,9 +113,9 @@ The number of webhook connections per workspace depends on your plan:
 | Plan | Webhook connections |
 | --- | --- |
 | Free | 3 |
-| Pro | 15 |
+| Pro | Unlimited |
 | Business | Unlimited |
 
 ## Disconnecting
 
-Remove a connection from **Workspace Settings → Integrations → Custom Webhook → Disconnect**. No further events will be sent, and you can reconnect at any time.
+Remove a connection from **Workspace Settings → Integrations → Custom webhook**: open the **⋯** menu next to the connection and click **Remove**. This also deletes its delivery history. No further events will be sent, and you can reconnect at any time.

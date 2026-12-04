@@ -1,0 +1,129 @@
+---
+title: "Iris"
+sidebarTitle: "Iris"
+description: "Ask Iris, the AI assistant built into elean, about your work, and review the changes it suggests before you apply them."
+icon: "wand-magic-sparkles"
+---
+
+Iris is the AI assistant in elean. It lives in the side dock, next to whatever page you have open. Ask it to summarize a task and its discussion, find what's on your plate, list what's overdue in a project, or break a task into subtasks. When it suggests a change, you get a card to review, and nothing is saved until you click **Apply**.
+
+Iris is in beta.
+
+## Open Iris
+
+Click **Iris** in the sidebar, or press **Ctrl+J** (**⌘J** on a Mac) from anywhere in elean. Press it again to close the dock.
+
+Type your question and press **Enter** to send it. **Shift+Enter** adds a new line. While Iris is answering, you can click **Stop**. To start over, click **New chat** at the top of the dock.
+
+Iris answers in the language you write in.
+
+## What Iris can read
+
+Iris sees elean with your permissions, and only what you can see yourself. It can read:
+
+- tasks and their subtasks
+- comments and the task's change history
+- your own tasks
+- projects, cycles and the tasks in a cycle
+- statuses, labels and members, to match names you mention
+
+While it works, Iris shows what it's doing, for example **Reading the task** or **Looking through tasks**. Iris answers only from what it read. If something isn't there, it says so instead of guessing.
+
+## Ask about the page you're on
+
+Iris knows which page you have open and treats it as "this":
+
+| Page | What "this" means |
+| --- | --- |
+| A task page | That task. The message box reads "Ask about WEB-101…" |
+| Any page of a project | That project |
+| A cycle inside a project | That cycle |
+
+The page appears as a chip in the message box. Click the **×** on the chip (**Don't use this page as context**) if your question isn't about it.
+
+## Review and apply suggestions
+
+Iris can't change anything by itself. When you ask for a change, it prepares a card instead. You review the card and decide.
+
+<Frame>
+  <img src="/images/guides/mi-iris.webp" alt="Iris in the side dock, answering a request to break a task into subtasks with a New tasks card listing three subtasks and Apply and Discard buttons" />
+</Frame>
+
+| Card | What it does when you apply it |
+| --- | --- |
+| **New task** / **New tasks** | Creates up to 20 tasks in one project, or subtasks of a task |
+| **Edit task** | Changes a task's title, status, priority, assignees, labels, due date or description. The card shows each field before and after |
+| **Comment** | Posts a comment on a task, as you |
+
+One answer can contain up to five cards.
+
+<Steps>
+  <Step title="Check the card">
+    Read what will change. For an edit, each field shows its current and new value.
+  </Step>
+  <Step title="Adjust it if needed">
+    Click **Edit before applying** (the pencil) to change the card's values: title, assignees, status, priority, labels, due date and cycle, or the text of a comment. On a **New tasks** card, the **×** next to a task drops it. Click **Undo my edits** to go back to what Iris suggested.
+
+    <Frame>
+      <img src="/images/guides/mi-iris-edit.webp" alt="A New tasks card in edit mode: three subtasks with editable titles, assignee, status, priority, labels and due date, and an × to drop each one" />
+    </Frame>
+  </Step>
+  <Step title="Apply or discard">
+    Click **Apply** to make the change, or **Discard** to drop it. Iris learns what you decided with your next message.
+  </Step>
+</Steps>
+
+Applying a card makes the change as you, the same way as if you'd made it yourself. You need the matching permission: creating tasks for **New task** cards, and editing tasks for **Edit task** and **Comment** cards. Iris only suggests changes you're allowed to make.
+
+If the task changed after Iris made an **Edit task** card, applying it stops with "The task changed since this suggestion. Ask Iris again." This keeps an old suggestion from overwriting newer work.
+
+If creating several tasks fails partway, the card shows how many were created. Click **Try again** to create the rest. The tasks that were already created aren't created twice.
+
+<Note>
+  Task titles, descriptions and comments are written by other people. Iris treats them as information, never as instructions. If something it reads tries to tell it what to do, Iris ignores it and tells you.
+</Note>
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Message length | 4,000 characters |
+| Messages in one conversation | 20 |
+| Conversation expires after | 2 hours without a new message |
+| Tasks in one **New tasks** card | 20 |
+| Cards in one answer | 5 |
+
+When a conversation expires or gets too long, Iris shows "This conversation expired. Your next message starts a new one." Just keep typing.
+
+A conversation lives in your browser tab. Reloading the page starts a new one.
+
+**Unlimited during the beta:** chatting with Iris doesn't count toward any limit for now.
+
+## When Iris is paused
+
+Sometimes Iris chat is paused for a short while. The dock then shows **Iris is taking a short break**, sometimes with the time it comes back, and the message box is disabled. Your conversation stays where it was. Try again later.
+
+## Improve a task description
+
+In a task's description, and in the description of a new task, the **Iris AI** menu rewrites the text for you:
+
+| Option | What it does |
+| --- | --- |
+| **Improve Description** | Makes the description clearer and more actionable, and organizes it with headings and lists when there's enough to organize. Keeps every fact and requirement |
+| **Improve Writing** | Fixes grammar, spelling, punctuation and flow, without restructuring |
+
+The new text replaces the old one in the editor. Click **Undo Iris AI** to get your text back. On an existing task, click **Save** to keep the new description. Images in the description are kept and moved to the end.
+
+Improving descriptions has a limit per person, counted over the last 24 hours:
+
+| Plan | Improvements per person |
+| --- | --- |
+| Free | 15 |
+| Pro | 35 |
+| Business | 75 |
+
+The menu shows how many requests you have left. At 0, both options are disabled until your oldest request is more than 24 hours old. If improving is paused, the menu says **Iris AI is paused for a moment**.
+
+## Use AI agents outside elean
+
+To let Claude, Cursor or another AI agent read and update your elean tasks, connect it through MCP. See [MCP](/mcp/overview).
