@@ -182,7 +182,7 @@
       "get": {
         "operationId": "listTasks",
         "summary": "List tasks",
-        "description": "Returns a paginated list of top-level tasks for the given project. Subtasks are excluded.\n\nYou can filter by a specific custom status using `statusId` (preferred), or by status category using `status`.\n\nRequires the `task:read` scope.",
+        "description": "Returns a paginated list of top-level tasks for the given project, newest first. Subtasks and archived tasks are excluded.\n\nYou can filter by a specific custom status using `statusId` (preferred), or by status category using `status`.\n\nRequires the `task:read` scope.",
         "tags": ["Tasks"],
         "parameters": [
           {
@@ -199,7 +199,7 @@
             "name": "page",
             "in": "query",
             "required": false,
-            "description": "Page number (1-based).",
+            "description": "Page number (1-based), up to 500.",
             "schema": {
               "type": "integer",
               "minimum": 1,
@@ -253,7 +253,7 @@
             "name": "search",
             "in": "query",
             "required": false,
-            "description": "Full-text search in task title or external ID (e.g. `PROJ-42`).",
+            "description": "Matches the task title, the description text, and the task ID (e.g. `PROJ-42`).",
             "schema": {
               "type": "string"
             }
@@ -336,7 +336,7 @@
       "post": {
         "operationId": "createTask",
         "summary": "Create task",
-        "description": "Creates a new task in the specified project.\n\nIf `statusId` is omitted, the task is placed in the first status of the `todo` category. Use `GET /{projectSlug}/statuses` to retrieve available status IDs.\n\nRequires the `task:create` scope.",
+        "description": "Creates a new task in the specified project.\n\nIf `statusId` is omitted, the task is placed in the first status of the `todo` category. `priority` defaults to `medium`. Use `GET /{projectSlug}/statuses` to retrieve available status IDs.\n\nRequires the `task:create` scope.",
         "tags": ["Tasks"],
         "parameters": [
           {
@@ -368,7 +368,7 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "Task created successfully.",
             "content": {
               "application/json": {
@@ -390,7 +390,7 @@
       "patch": {
         "operationId": "updateTask",
         "summary": "Update task",
-        "description": "Updates one or more fields on an existing task. Only fields included in the request body are changed. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nRequires the `task:update` scope.",
+        "description": "Updates one or more fields on an existing task. Only fields included in the request body are changed. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nArchived tasks are read-only and return `400`.\n\nRequires the `task:update` scope.",
         "tags": ["Tasks"],
         "parameters": [
           {
@@ -439,7 +439,7 @@
       "delete": {
         "operationId": "deleteTask",
         "summary": "Delete task",
-        "description": "Permanently deletes a task. This action cannot be undone. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nRequires the `task:update` scope.",
+        "description": "Permanently deletes a task. It can't be restored. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nRequires the `task:update` scope.",
         "tags": ["Tasks"],
         "parameters": [
           {
@@ -526,7 +526,7 @@
       "get": {
         "operationId": "listComments",
         "summary": "List comments",
-        "description": "Returns all comments on a task, ordered oldest first. Accepts either a UUID or an external ID.\n\nRequires the `task:read` scope.",
+        "description": "Returns all comments on a task, oldest first, as plain text. Accepts either a UUID or an external ID.\n\nRequires the `task:read` scope.",
         "tags": ["Comments"],
         "parameters": [
           {
@@ -550,13 +550,12 @@
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": { "$ref": "#/components/schemas/Comment" }
+                  "items": { "$ref": "#/components/schemas/CommentListItem" }
                 },
                 "example": [
                   {
                     "id": "018e1b2c-cccc-0000-0000-000000000001",
                     "content": "This is ready for review.",
-                    "authorName": "my-api-key",
                     "createdAt": "2026-03-15T10:00:00.000Z",
                     "updatedAt": "2026-03-15T10:00:00.000Z"
                   }
@@ -573,7 +572,7 @@
       "post": {
         "operationId": "addComment",
         "summary": "Add comment",
-        "description": "Adds a comment to a task. The comment is attributed to the API key name. Accepts either a UUID or an external ID.\n\nRequires the `task:update` scope.",
+        "description": "Adds a comment to a task. The comment is shown in the app under the API key's name. `content` accepts Markdown. Accepts either a UUID or an external ID.\n\nArchived tasks are read-only and return `400`.\n\nRequires the `task:update` scope.",
         "tags": ["Comments"],
         "parameters": [
           {
@@ -672,7 +671,7 @@
       "post": {
         "operationId": "uploadAttachment",
         "summary": "Upload attachment",
-        "description": "Uploads a file and attaches it to the specified task.\n\nRequires the `task:create` scope.",
+        "description": "Uploads a file and attaches it to the task. Uploads count toward workspace storage; when it's full the request returns `402`. Archived tasks return `400`.\n\nRequires the `task:create` scope.",
         "tags": ["Tasks"],
         "parameters": [
           {
@@ -704,7 +703,7 @@
                   "file": {
                     "type": "string",
                     "format": "binary",
-                    "description": "The file to upload. Maximum size is 10 MB."
+                    "description": "The file to upload, up to 100 MB. Accepted types match the app: images, video, PDF, Office and LibreOffice documents, text, CSV, Markdown, and archives."
                   }
                 }
               }
@@ -786,7 +785,7 @@
           },
           "description": {
             "type": ["string", "null"],
-            "description": "Task description as plain text. Newlines are preserved.",
+            "description": "Task description as plain text, without formatting, or `null`.",
             "example": "Users cannot log in with SSO on Safari."
           },
           "category": {
@@ -811,7 +810,7 @@
           "dueDate": {
             "type": ["string", "null"],
             "format": "date-time",
-            "description": "Due date in ISO 8601 format, or `null` if not set.",
+            "description": "Due day as midnight UTC in ISO 8601, or `null`.",
             "example": "2026-03-15T00:00:00.000Z"
           },
           "assignees": {
@@ -1039,19 +1038,19 @@
           },
           "description": {
             "type": "string",
-            "description": "Task description as plain text. Newlines are supported.",
+            "description": "Task description in Markdown, up to 50,000 characters.",
             "example": "Users cannot log in with SSO on Safari.\n\nReproducible on Safari 17+."
           },
           "priority": {
             "type": "string",
             "enum": ["none", "low", "medium", "high", "urgent"],
-            "description": "Task priority. Defaults to `none` if omitted.",
+            "description": "Task priority. Defaults to `medium`.",
             "example": "high"
           },
           "dueDate": {
             "type": "string",
             "format": "date-time",
-            "description": "Due date in ISO 8601 format.",
+            "description": "Due day. Send `YYYY-MM-DD` or midnight UTC. A time of day is converted to a day in the API key creator's time zone.",
             "example": "2026-03-15T00:00:00.000Z"
           },
           "statusId": {
@@ -1062,7 +1061,7 @@
           },
           "assigneeIds": {
             "type": "array",
-            "description": "List of user UUIDs to assign to the task. Maximum 5. Use `GET /{projectSlug}/members` to retrieve available IDs.",
+            "description": "List of user UUIDs to assign to the task. Maximum 5; more than one requires a plan with multiple assignees (`402` otherwise). Use `GET /{projectSlug}/members` to retrieve available IDs.",
             "items": { "type": "string", "format": "uuid" },
             "example": ["018e1b2c-0000-0000-0000-000000000099"]
           },
@@ -1087,7 +1086,7 @@
           },
           "description": {
             "type": ["string", "null"],
-            "description": "New description as plain text, or `null` to clear it.",
+            "description": "New description in Markdown, up to 50,000 characters, or `null` to clear it.",
             "example": "Reproducible on Safari 17+."
           },
           "priority": {
@@ -1098,7 +1097,7 @@
           "dueDate": {
             "type": ["string", "null"],
             "format": "date-time",
-            "description": "Due date in ISO 8601 format, or `null` to clear it.",
+            "description": "Due day. Send `YYYY-MM-DD` or midnight UTC, or `null` to clear it. A time of day is converted to a day in the API key creator's time zone.",
             "example": "2026-04-01T00:00:00.000Z"
           },
           "statusId": {
@@ -1109,7 +1108,7 @@
           },
           "assigneeIds": {
             "type": "array",
-            "description": "Replaces the full list of assignees. Pass an empty array to remove all assignees. Maximum 5. Use `GET /{projectSlug}/members` to retrieve available IDs.",
+            "description": "Replaces the full list of assignees. Pass an empty array to remove all assignees. Maximum 5; more than one requires a plan with multiple assignees (`402` otherwise). Use `GET /{projectSlug}/members` to retrieve available IDs.",
             "items": { "type": "string", "format": "uuid" },
             "example": ["018e1b2c-0000-0000-0000-000000000099"]
           },
@@ -1121,9 +1120,36 @@
           }
         }
       },
-      "Comment": {
+      "CommentListItem": {
         "type": "object",
         "description": "A comment on a task.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier of the comment.",
+            "example": "018e1b2c-cccc-0000-0000-000000000001"
+          },
+          "content": {
+            "type": "string",
+            "description": "Comment text as plain text.",
+            "example": "This is ready for review."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-03-15T10:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-03-15T10:00:00.000Z"
+          }
+        }
+      },
+      "Comment": {
+        "type": "object",
+        "description": "The comment that was added.",
         "properties": {
           "id": {
             "type": "string",
@@ -1137,8 +1163,8 @@
             "example": "This is ready for review."
           },
           "authorName": {
-            "type": ["string", "null"],
-            "description": "Name of the API key that posted the comment, or `null` for comments posted by workspace members.",
+            "type": "string",
+            "description": "Name of the API key that posted the comment.",
             "example": "my-api-key"
           },
           "createdAt": {
@@ -1161,7 +1187,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 10000,
-            "description": "Comment text.",
+            "description": "Comment text in Markdown.",
             "example": "Deployed to staging."
           }
         }

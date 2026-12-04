@@ -1,0 +1,55 @@
+---
+title: "Limits and errors"
+description: "Rate limits per plan, rate-limit headers, and the error format."
+icon: "gauge"
+---
+
+## Rate limits
+
+Each API key has its own limit per minute, set by your workspace's plan:
+
+| Plan | Requests per minute, per key |
+| --- | --- |
+| Free | 30 |
+| Pro | 80 |
+| Business | 300 |
+
+Every response carries the key's current budget:
+
+| Header | Meaning |
+| --- | --- |
+| `X-RateLimit-Limit` | Requests allowed in the window |
+| `X-RateLimit-Remaining` | Requests left in the window |
+| `X-RateLimit-Reset` | Seconds until the window resets |
+| `Retry-After` | Seconds to wait. Sent only with `429` |
+
+The same values are also sent without the `X-` prefix (`RateLimit-Limit`, and so on). When you hit the limit, the API returns `429 Too Many Requests`. Wait for `Retry-After` seconds before retrying.
+
+## Error format
+
+Errors return JSON with the HTTP status and a message:
+
+```json
+{
+  "statusCode": 400,
+  "timestamp": "2026-12-04T10:15:00.000Z",
+  "path": "/v1/public/my-project/tasks",
+  "method": "POST",
+  "requestId": "6f1c2d3e-…",
+  "message": ["title must be shorter than or equal to 500 characters"],
+  "error": "Bad Request"
+}
+```
+
+`message` is a string, or a list of strings for validation errors. Some errors add an `errorCode` you can match on. Include the `requestId` when you contact support.
+
+## Status codes
+
+| Status | Meaning |
+| --- | --- |
+| `400` | The request body or query is invalid, a status or label doesn't belong to the project, or the task is archived |
+| `401` | The key is missing, malformed, unknown, revoked, or expired |
+| `402` | A plan limit was reached, such as storage or multiple assignees |
+| `403` | The key lacks a scope, or the workspace is paused after a failed payment (`errorCode: "WORKSPACE_LOCKED"`) |
+| `404` | The project or task doesn't exist, or the key can't access that project |
+| `429` | Rate limit exceeded |

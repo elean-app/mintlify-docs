@@ -1,0 +1,55 @@
+---
+title: "Authentication"
+description: "Create an API key and send it with every request."
+icon: "key"
+---
+
+Every request needs an API key. Keys belong to a workspace, not to a person, and anything a key does shows in elean under the key's name.
+
+## Create a key
+
+Go to **Workspace Settings → API Keys** and create a key. You choose:
+
+- **Scopes**: what the key may do (see below).
+- **Project**: all projects in the workspace, or one project.
+- **Expiry**: optional. After this date the key stops working.
+
+<Warning>
+  The key is shown once, right after you create it. Copy it to a secret store. elean keeps only a hash and can't show it again.
+</Warning>
+
+Keys look like `el_` followed by 40 characters.
+
+## Send the key
+
+Use the `Authorization` header:
+
+```bash
+curl https://api.elean.app/v1/public/my-project/statuses \
+  -H "Authorization: Bearer el_..."
+```
+
+The `X-API-Key` header works too:
+
+```bash
+curl https://api.elean.app/v1/public/my-project/statuses \
+  -H "X-API-Key: el_..."
+```
+
+## Scopes
+
+| Scope | In the app | Allows |
+| --- | --- | --- |
+| `task:read` | **Read tasks** | List and get tasks, statuses, labels, members, comments, and attachments |
+| `task:create` | **Create tasks** | Create tasks and upload attachments |
+| `task:update` | **Update tasks** | Update and delete tasks, add comments |
+
+A request without the scope it needs gets `403` with `Missing required scope: …`.
+
+## Project access
+
+A key limited to one project can only reach that project. Requests for any other project return `404 Project not found`, as if the project didn't exist.
+
+## Expired, revoked, and disabled keys
+
+An expired key returns `401 API key has expired`. A revoked or disabled key returns `401 Invalid API key`. Every request, including rejected ones, is recorded in the key's request history in **Workspace Settings → API Keys**.
