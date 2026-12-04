@@ -53,7 +53,10 @@
           {
             "group": "API documentation",
             "pages": [
-              "api-reference/introduction"
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/working-with-tasks",
+              "api-reference/limits-and-errors"
             ]
           },
           {

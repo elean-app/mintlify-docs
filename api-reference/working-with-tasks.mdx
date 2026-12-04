@@ -1,0 +1,74 @@
+---
+title: "Working with tasks"
+description: "How the Public API handles task IDs, descriptions, due dates, statuses, labels, pagination, and attachments."
+icon: "list-check"
+---
+
+## Task IDs
+
+Endpoints that take a `taskId` accept either the task's UUID or its human-readable ID, like `WEB-42`. The prefix is the project's key. The task must belong to the project in the URL.
+
+## Statuses
+
+Each project has its own statuses. Get them with [List statuses](/api-reference/statuses/list-statuses) and pass an `id` as `statusId`.
+
+Every status belongs to a stage, returned as `category`: `todo`, `in_progress`, or `done`. Filter tasks by a single status with `statusId`, or by stage with `status`. When you send both, `statusId` wins.
+
+If you create a task without `statusId`, it gets the first status in the `todo` stage.
+
+## Priority
+
+`priority` is one of `none`, `low`, `medium`, `high`, or `urgent`. New tasks default to `medium`.
+
+## Descriptions and comments
+
+Send descriptions and comments as Markdown: headings, bold, italic, lists, checklists, code, quotes, and links. elean converts them to its rich text format, so they render as formatted text in the app.
+
+Responses return descriptions and comments as plain text, without formatting. Descriptions can be up to 50,000 characters and comments up to 10,000.
+
+## Due dates
+
+A due date is a calendar day, not a moment in time. Send `2026-03-15` or `2026-03-15T00:00:00.000Z`. Both mean March 15.
+
+If you send a time of day, like `2026-03-15T23:30:00Z`, elean converts it to a day in the time zone of the person who created the API key. Responses always return the day as midnight UTC.
+
+## Assignees and labels
+
+Use [List members](/api-reference/members/list-members) for user IDs and [List labels](/api-reference/labels/list-labels) for label IDs. Labels must be available in the task's project.
+
+A task can have up to 5 assignees. More than one assignee requires a plan with multiple assignees; on other plans the request returns `402`.
+
+On update, `assigneeIds` and `labelIds` **replace** the current list. Send `[]` to clear it.
+
+## Listing and search
+
+[List tasks](/api-reference/tasks/list-tasks) returns top-level tasks, newest first, 20 per page by default and up to 100. Subtasks and archived tasks aren't included.
+
+`search` matches the title, the description text, and the task ID. The response includes paging details:
+
+```json
+{
+  "tasks": [ … ],
+  "meta": { "total": 42, "page": 1, "limit": 20, "totalPages": 3, "hasMore": true }
+}
+```
+
+## Comments
+
+Comments added through the API appear in the app under the API key's name. [List comments](/api-reference/comments/list-comments) returns every comment on the task, oldest first.
+
+## Attachments
+
+Upload a file with `multipart/form-data` and a `file` field. Files can be up to 100 MB. Common image, video, document, spreadsheet, presentation, and archive formats are accepted, the same as in the app.
+
+Uploads count toward your workspace storage. When storage is full, the request returns `402`.
+
+The `attachments` array on a task lists only IDs and file names. [Get attachment](/api-reference/tasks/get-attachment) returns a download `url` that's valid for 1 hour.
+
+## Archived tasks
+
+Archived tasks are read-only. [Get task](/api-reference/tasks/get-task) still returns them, but updating one, commenting on it, or uploading to it returns `400` until someone restores the task in the app.
+
+## Deleting
+
+[Delete task](/api-reference/tasks/delete-task) removes the task permanently. It can't be restored from the app.
