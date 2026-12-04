@@ -1,0 +1,82 @@
+---
+title: "Account settings"
+sidebarTitle: "Account"
+description: "Change your profile, time zone, language and date preferences, notifications, and sign-in security."
+icon: "user"
+---
+
+Account settings are personal: they only affect you, in every workspace view. Click your name at the bottom of the sidebar and choose **Profile**, **Notifications** or **Security**. Settings open in a dialog with those three sections.
+
+## Profile
+
+**Profile** holds what your teammates see about you:
+
+- **Profile Photo**: click the photo to upload a new one (PNG, JPEG or SVG, less than 5 MB).
+- **Username**: your name across elean, for example in assignee pickers and comments.
+- **Job Title**: shown next to your name in the workspace's member list.
+- **Email**: read-only. To change your email address, contact support.
+
+Changes to your profile and preferences are saved when you click **Save Changes**.
+
+## Preferences
+
+The **Preferences** block in **Profile** controls how elean shows dates and text to you.
+
+<Frame>
+  <img src="/images/guides/ws-preferences.webp" alt="Preferences with Timezone, Language, Start of the week and Date format" />
+</Frame>
+
+| Setting | What it changes |
+| --- | --- |
+| **Timezone** | What "today" is for you, for example which tasks count as overdue or due today in My Tasks. Starts as your browser's time zone. |
+| **Language** | The app's language: **English** or **Polski**. |
+| **Start of the week** | The first day of the week in date pickers: **Monday**, **Sunday**, or **Language default**. |
+| **Date format** | How dates are written: **Language default**, `MM/DD/YYYY`, `DD/MM/YYYY`, `DD.MM.YYYY` or `YYYY-MM-DD`. Each option shows today's date as an example. |
+
+<Note>
+  A due date is a calendar day, not a moment in time. A task due on March 3 shows March 3 for everyone, whatever their time zone.
+</Note>
+
+## Notifications
+
+**Notifications** lets you choose, for each kind of event, whether you hear about it by **Email**, **In-app**, **Both**, or **Off**. Events include tasks assigned to you, comments, status and priority changes, due date reminders, mentions and new members. See [Inbox](/guides/inbox) for how in-app notifications work.
+
+## Security
+
+**Security** covers how you sign in and which apps can act for you.
+
+### Authenticator app
+
+Add a second step to your sign-in with an authenticator app such as Google Authenticator or Authy.
+
+<Steps>
+  <Step title="Start the setup">
+    Under **Authenticator app (TOTP)**, click **Set up authenticator app**.
+  </Step>
+  <Step title="Scan the code">
+    Scan the QR code with your authenticator app, or enter the key shown below it manually.
+  </Step>
+  <Step title="Confirm">
+    Enter the 6-digit code from the app. The authenticator shows as **Active**.
+  </Step>
+</Steps>
+
+To remove it, click the remove icon next to **Active**, enter a code from your app and click **Remove**. If your workspace requires two-factor authentication ([Workspace settings → Security](/settings/workspace#security)), you can't remove it.
+
+### Connected apps
+
+**Connected apps** lists the AI agents and other apps you've given access to your workspace, for example through [MCP](/mcp/overview), with when each was connected. To revoke access, click the delete icon next to an app and confirm with **Disconnect**. You can reconnect it later.
+
+### Export your data
+
+Click **Download my data** to get a JSON file with your personal data: profile, tasks, comments and activity history.
+
+### Delete your account
+
+Click **Delete my account**, type your email address to confirm, and click **Delete my account** again. This can't be undone:
+
+- your profile is anonymized in all workspaces
+- you're removed from all workspace memberships and signed out
+- a workspace you own where you're the only member is deleted with all its projects and tasks
+
+If you own a workspace that still has other members, remove them first. If it has an active subscription, cancel it first in [Billing](/settings/workspace#billing).

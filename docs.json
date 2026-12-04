@@ -30,6 +30,28 @@
             ]
           },
           {
+            "group": "Using elean",
+            "pages": [
+              "guides/tasks",
+              "guides/projects",
+              "guides/statuses",
+              "guides/labels",
+              "guides/cycles",
+              "guides/my-tasks",
+              "guides/inbox",
+              "guides/insights",
+              "guides/iris"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/workspace",
+              "settings/api-keys",
+              "settings/account"
+            ]
+          },
+          {
             "group": "AI agents (MCP)",
             "pages": [
               "mcp/overview",

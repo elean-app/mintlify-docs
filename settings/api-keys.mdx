@@ -1,0 +1,89 @@
+---
+title: "API keys"
+sidebarTitle: "API keys"
+description: "Create, limit, monitor and revoke the keys that scripts and other tools use to work with tasks."
+icon: "key"
+---
+
+API keys let scripts, CI and other tools read, create and update tasks through the elean API. You manage them in **Workspace Settings → API Keys**. For endpoints and request examples, see the [API reference](/api-reference/introduction).
+
+You need **Manage workspace settings** to see and manage keys. By default that's Owners and Admins.
+
+## Plans and rate limits
+
+API keys are available on every plan. Each key has a per-minute request limit that depends on the plan; the page shows yours under the description.
+
+| Plan | Requests per minute, per key | Request history on a key |
+| --- | --- | --- |
+| Free | 30 | 7 days |
+| Pro | 80 | 90 days |
+| Business | 300 | 365 days |
+
+## Create a key
+
+<Steps>
+  <Step title="Start a new key">
+    Go to **Workspace Settings → API Keys** and click **New key**.
+  </Step>
+  <Step title="Fill in the form">
+    Give it a **Name** (for example "CI pipeline"), then choose:
+
+    | Field | Options |
+    | --- | --- |
+    | **Project** | **All projects**, or one project |
+    | **Access** | **Read tasks**, **Create tasks**, **Update tasks** (at least one) |
+    | **Expires** | **No expiry**, **In 30 days**, **In 90 days**, **In 1 year**, or **Custom date** |
+  </Step>
+  <Step title="Create it">
+    Click **Create key**.
+  </Step>
+  <Step title="Copy the key">
+    Click **Copy** and store the key in a password manager or your CI secrets, then click **Done**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/guides/ws-api-key-create.webp" alt="API keys list with the new key form open: name, project, access checkboxes and expiry" />
+</Frame>
+
+<Warning>
+  The full key is shown only once. elean keeps only its first characters (shown as `el_…`) to help you recognise it. If you lose the key, revoke it and create a new one.
+</Warning>
+
+Limit each key to what it needs. A key for one project only works with tasks in that project. A key without **Create tasks** can't create tasks; such a request is denied and shows up in the key's **Requests**.
+
+## The key list
+
+The list shows each active key's **Name**, **Project**, **Access**, **Expires**, and **Last used**, with a small chart of requests over the last 7 days. Click a key to open its detail page.
+
+Keys past their expiry date move to **Expired** below the list. They no longer work. Revoke the ones you don't need, or create a new key to replace them.
+
+## Key details
+
+The detail page answers "who made this key, where is it used from, and what did it do?"
+
+<Frame>
+  <img src="/images/guides/ws-api-key.webp" alt="API key detail page with setup and usage, the IP addresses the key was used from, and its request log" />
+</Frame>
+
+- **Setup**: the key prefix, **Project**, **Access**, **Expires**, **Created by** and **Created**.
+- **Usage**: **Last used**, **Last used from** (IP address), requests **This month** and **All time**.
+- **Used from**: every IP address and client the key has been seen from, with first and last seen and a request count. A new address is marked **New**. An address you don't recognise can mean the key has leaked.
+- **Requests**: every request made with the key, with time, method and path, status, duration and IP address. Filter by IP address, **Result** (**Success**, **Client error**, **Denied**, **Rate limited**, **Server error**) or **Endpoint**. Click a request to see the reason it was denied, the client and the request ID.
+- **Security events**: changes made with the key and to it, from the [audit log](/settings/workspace#audit-log). Click **Open in audit log** for the full view. Only on Pro and Business, where the audit log is available.
+
+**Used from**, **Requests** and **Security events** need **View workspace settings**.
+
+To see requests from all keys at once, open **Workspace Settings → Audit Log** and switch to **API requests** (Pro and Business).
+
+## Edit a key
+
+Open the key, click **⋯** and choose **Edit key**. You can change the name, access and expiry, then click **Save**. The project can't be changed; create a new key instead.
+
+From the same menu you can **Upload image** (PNG, JPEG, GIF, WebP or AVIF, up to 5 MB) or **Remove image**. The image shows next to the key's name in task history, comments and the audit log.
+
+## Revoke a key
+
+Click **⋯** on the key's row (or on its detail page) and choose **Revoke**, then **Revoke key**. Anything using the key stops working right away. You can't undo this.
+
+A revoked key disappears from the list, but its detail page stays reachable from the audit log until its history ages out.

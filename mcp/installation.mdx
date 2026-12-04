@@ -21,11 +21,15 @@ elean is listed in Claude's connector directory, so this is the quickest way to 
     Click the connect button on the listing. Claude opens elean's consent screen in your browser.
   </Step>
   <Step title="Sign in and approve">
-    Sign in to elean if prompted, pick the workspace the agent gets access to, and approve the connection.
+    Sign in to elean if prompted, check the workspace shown on the consent screen, and click **Connect Elean**.
   </Step>
 </Steps>
 
 Once approved, elean's tools are available in your Claude conversations. As with every client, a token is scoped to a single workspace — connect again to grant access to another one.
+
+<Frame>
+  <img src="/images/guides/im-mcp-connect.webp" alt="The elean consent screen titled Connect Claude Code, showing the workspace and the access the agent gets, with Connect Elean and Cancel buttons" />
+</Frame>
 
 ## Connect by URL
 
@@ -35,7 +39,7 @@ For Claude Code and other MCP clients, point the client at the server directly. 
 https://mcp.elean.app/mcp
 ```
 
-Every client below discovers OAuth automatically (RFC 8414) and registers itself on first connect (RFC 7591) — no `client_id` or API key to copy anywhere. The first time the client connects, it opens your browser at `elean.app/mcp-connect`, where you approve the connection and pick which workspace the agent gets access to. A token is scoped to a single workspace — connect again to grant access to another one.
+Every client below discovers OAuth automatically (RFC 8414) and registers itself on first connect (RFC 7591) — no `client_id` or API key to copy anywhere. The first time the client connects, it opens your browser at `elean.app/mcp-connect`, where you approve the connection with **Connect Elean**. The agent gets access to the workspace shown there. A token is scoped to a single workspace — connect again to grant access to another one.
 
 ### Popular clients
 
@@ -114,6 +118,6 @@ Any other client that supports OAuth discovery and Dynamic Client Registration s
   </Accordion>
 
   <Accordion title="403 responses from tool calls">
-    Check that **AI agent connections** is still enabled in Workspace Settings → Security — disabling it revokes tokens immediately.
+    Check that **AI agent connections** is still enabled in **Workspace Settings → Security** — disabling it blocks every connection immediately.
   </Accordion>
 </AccordionGroup>

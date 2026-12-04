@@ -1061,7 +1061,7 @@
           },
           "assigneeIds": {
             "type": "array",
-            "description": "List of user UUIDs to assign to the task. Maximum 5; more than one requires a plan with multiple assignees (`402` otherwise). Use `GET /{projectSlug}/members` to retrieve available IDs.",
+            "description": "List of user UUIDs to assign to the task. Maximum 5. Use `GET /{projectSlug}/members` to retrieve available IDs.",
             "items": { "type": "string", "format": "uuid" },
             "example": ["018e1b2c-0000-0000-0000-000000000099"]
           },
@@ -1108,7 +1108,7 @@
           },
           "assigneeIds": {
             "type": "array",
-            "description": "Replaces the full list of assignees. Pass an empty array to remove all assignees. Maximum 5; more than one requires a plan with multiple assignees (`402` otherwise). Use `GET /{projectSlug}/members` to retrieve available IDs.",
+            "description": "Replaces the full list of assignees. Pass an empty array to remove all assignees. Maximum 5. Use `GET /{projectSlug}/members` to retrieve available IDs.",
             "items": { "type": "string", "format": "uuid" },
             "example": ["018e1b2c-0000-0000-0000-000000000099"]
           },

@@ -25,6 +25,20 @@ Every response carries the key's current budget:
 
 The same values are also sent without the `X-` prefix (`RateLimit-Limit`, and so on). When you hit the limit, the API returns `429 Too Many Requests`. Wait for `Retry-After` seconds before retrying.
 
+```bash
+curl -i https://api.elean.app/v1/public/my-project/statuses \
+  -H "Authorization: Bearer el_..."
+
+HTTP/2 200
+ratelimit-limit: 80
+ratelimit-remaining: 79
+ratelimit-reset: 60
+```
+
+**Workspace Settings → API Keys** shows your plan's limit per key.
+
+Rejected requests (a revoked, disabled, or expired key, a missing scope, or a rate limit hit) appear in the workspace's [audit log](/settings/workspace) as **API key denied**, at most once per key per hour. The audit log is on Pro and Business. Every request, rejected or not, is also listed in the key's request history.
+
 ## Error format
 
 Errors return JSON with the HTTP status and a message:
@@ -49,7 +63,7 @@ Errors return JSON with the HTTP status and a message:
 | --- | --- |
 | `400` | The request body or query is invalid, a status or label doesn't belong to the project, or the task is archived |
 | `401` | The key is missing, malformed, unknown, revoked, or expired |
-| `402` | A plan limit was reached, such as storage or multiple assignees |
+| `402` | A plan limit was reached, such as workspace storage |
 | `403` | The key lacks a scope, or the workspace is paused after a failed payment (`errorCode: "WORKSPACE_LOCKED"`) |
 | `404` | The project or task doesn't exist, or the key can't access that project |
 | `429` | Rate limit exceeded |
