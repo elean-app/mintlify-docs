@@ -30,13 +30,18 @@
             ]
           },
           {
-            "group": "Using elean",
+            "group": "Work",
             "pages": [
               "guides/tasks",
               "guides/projects",
               "guides/statuses",
               "guides/labels",
-              "guides/cycles",
+              "guides/cycles"
+            ]
+          },
+          {
+            "group": "Stay on top",
+            "pages": [
               "guides/my-tasks",
               "guides/inbox",
               "guides/insights",
@@ -82,8 +87,40 @@
             ]
           },
           {
-            "group": "Endpoints",
-            "openapi": "api-reference/api.json"
+            "group": "Tasks",
+            "openapi": "api-reference/api.json",
+            "pages": [
+              "GET /{projectSlug}/tasks",
+              "GET /{projectSlug}/tasks/{taskId}",
+              "POST /{projectSlug}/tasks",
+              "PATCH /{projectSlug}/tasks/{taskId}",
+              "DELETE /{projectSlug}/tasks/{taskId}"
+            ]
+          },
+          {
+            "group": "Comments",
+            "openapi": "api-reference/api.json",
+            "pages": [
+              "GET /{projectSlug}/tasks/{taskId}/comments",
+              "POST /{projectSlug}/tasks/{taskId}/comments"
+            ]
+          },
+          {
+            "group": "Attachments",
+            "openapi": "api-reference/api.json",
+            "pages": [
+              "POST /{projectSlug}/tasks/{taskId}/attachments",
+              "GET /{projectSlug}/tasks/{taskId}/attachments/{attachmentId}"
+            ]
+          },
+          {
+            "group": "Project data",
+            "openapi": "api-reference/api.json",
+            "pages": [
+              "GET /{projectSlug}/statuses",
+              "GET /{projectSlug}/labels",
+              "GET /{projectSlug}/members"
+            ]
           }
         ]
       }
