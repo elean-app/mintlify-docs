@@ -47,6 +47,7 @@
       "get": {
         "operationId": "listLabels",
         "summary": "List labels",
+        "x-mint": { "metadata": { "sidebarTitle": "List labels" } },
         "description": "Returns all labels available in the project — both workspace-wide labels and project-scoped labels assigned to this project.\n\nUse the returned `id` values as entries in `labelIds` when creating or updating tasks.\n\nRequires the `task:read` scope.",
         "tags": ["Labels"],
         "parameters": [
@@ -85,6 +86,7 @@
       "get": {
         "operationId": "listMembers",
         "summary": "List members",
+        "x-mint": { "metadata": { "sidebarTitle": "List members" } },
         "description": "Returns all members of the project.\n\nUse the returned `id` values as entries in `assigneeIds` when creating or updating tasks.\n\nRequires the `task:read` scope.",
         "tags": ["Members"],
         "parameters": [
@@ -122,6 +124,7 @@
       "get": {
         "operationId": "listStatuses",
         "summary": "List statuses",
+        "x-mint": { "metadata": { "sidebarTitle": "List statuses" } },
         "description": "Returns all custom task statuses for the project, ordered by their display order.\n\nUse the returned `id` values as `statusId` when creating or filtering tasks.\n\nRequires the `task:read` scope.",
         "tags": ["Statuses"],
         "parameters": [
@@ -182,6 +185,7 @@
       "get": {
         "operationId": "listTasks",
         "summary": "List tasks",
+        "x-mint": { "metadata": { "sidebarTitle": "List tasks" } },
         "description": "Returns a paginated list of top-level tasks for the given project, newest first. Subtasks and archived tasks are excluded.\n\nYou can filter by a specific custom status using `statusId` (preferred), or by status category using `status`.\n\nRequires the `task:read` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -336,6 +340,7 @@
       "post": {
         "operationId": "createTask",
         "summary": "Create task",
+        "x-mint": { "metadata": { "sidebarTitle": "Create task" } },
         "description": "Creates a new task in the specified project.\n\nIf `statusId` is omitted, the task is placed in the first status of the `todo` category. `priority` defaults to `medium`. Use `GET /{projectSlug}/statuses` to retrieve available status IDs.\n\nRequires the `task:create` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -390,6 +395,7 @@
       "patch": {
         "operationId": "updateTask",
         "summary": "Update task",
+        "x-mint": { "metadata": { "sidebarTitle": "Update task" } },
         "description": "Updates one or more fields on an existing task. Only fields included in the request body are changed. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nArchived tasks are read-only and return `400`.\n\nRequires the `task:update` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -439,6 +445,7 @@
       "delete": {
         "operationId": "deleteTask",
         "summary": "Delete task",
+        "x-mint": { "metadata": { "sidebarTitle": "Delete task" } },
         "description": "Permanently deletes a task. It can't be restored. Accepts either a UUID or an external ID (e.g. `PROJ-42`).\n\nRequires the `task:update` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -480,6 +487,7 @@
       "get": {
         "operationId": "getTask",
         "summary": "Get task",
+        "x-mint": { "metadata": { "sidebarTitle": "Get task" } },
         "description": "Returns a single task by its UUID or external ID (e.g. `PROJ-42`). The task must belong to the workspace associated with the API key.\n\nRequires the `task:read` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -526,6 +534,7 @@
       "get": {
         "operationId": "listComments",
         "summary": "List comments",
+        "x-mint": { "metadata": { "sidebarTitle": "List comments" } },
         "description": "Returns all comments on a task, oldest first, as plain text. Accepts either a UUID or an external ID.\n\nRequires the `task:read` scope.",
         "tags": ["Comments"],
         "parameters": [
@@ -572,6 +581,7 @@
       "post": {
         "operationId": "addComment",
         "summary": "Add comment",
+        "x-mint": { "metadata": { "sidebarTitle": "Add comment" } },
         "description": "Adds a comment to a task. The comment is shown in the app under the API key's name. `content` accepts Markdown. Accepts either a UUID or an external ID.\n\nArchived tasks are read-only and return `400`.\n\nRequires the `task:update` scope.",
         "tags": ["Comments"],
         "parameters": [
@@ -619,6 +629,7 @@
       "get": {
         "operationId": "getAttachment",
         "summary": "Get attachment",
+        "x-mint": { "metadata": { "sidebarTitle": "Get attachment" } },
         "description": "Returns a single attachment by its UUID. The attachment must belong to the specified task.\n\nRequires the `task:read` scope.",
         "tags": ["Tasks"],
         "parameters": [
@@ -671,6 +682,7 @@
       "post": {
         "operationId": "uploadAttachment",
         "summary": "Upload attachment",
+        "x-mint": { "metadata": { "sidebarTitle": "Upload attachment" } },
         "description": "Uploads a file and attaches it to the task. Uploads count toward workspace storage; when it's full the request returns `402`. Archived tasks return `400`.\n\nRequires the `task:create` scope.",
         "tags": ["Tasks"],
         "parameters": [
