@@ -11,19 +11,47 @@ elean is a task and project management platform built for teams that want a fast
 
 <AccordionGroup>
   <Accordion title="Workspace" icon="building">
-    The top-level container for your team. Members, billing, roles, and workspace-wide settings (labels, security, integrations, API keys) live here.
+    The top-level container for your team. Members, roles, billing, and workspace-wide settings (labels, default statuses, security, integrations, API keys, audit log) live here.
   </Accordion>
 
   <Accordion title="Project" icon="folder">
-    Where tasks live. Each project has its own statuses, labels, and due-date reminder rules, independent of other projects in the workspace.
+    Where tasks live. Each project has a short key (for example `WEB`) that prefixes its task IDs, like `WEB-42`. A project has its own statuses, members, visibility, and due-date reminders.
   </Accordion>
 
   <Accordion title="Task" icon="list-check">
-    The unit of work: title, description, status, priority, assignees, labels, due date, and comments.
+    The unit of work: title, description, status, priority (Low, Medium, High, or Urgent), assignees, labels, due date, attachments, and comments.
+  </Accordion>
+
+  <Accordion title="Subtask" icon="sitemap">
+    A task nested under another task. Create a new one or link an existing task. Nesting is one level deep: a subtask can't have subtasks of its own.
+  </Accordion>
+
+  <Accordion title="Statuses" icon="table-columns">
+    Every status belongs to one of three stages: To Do, In Progress, or Done. The statuses in **Workspace Settings → Statuses** are the starting set for new projects. After that, each project edits its own in **Project settings → Task Statuses**.
+  </Accordion>
+
+  <Accordion title="Labels" icon="tag">
+    Labels are shared across the workspace. Each label is available in every project or only in the projects you choose. Manage them in **Workspace Settings → Labels**.
+  </Accordion>
+
+  <Accordion title="Cycle" icon="arrows-rotate">
+    A time-boxed iteration with a start and end date. A cycle belongs to one project or to the whole workspace. Cycles are grouped as Active, Upcoming, and Completed.
+  </Accordion>
+
+  <Accordion title="My Tasks and Inbox" icon="inbox">
+    **My Tasks** is your home page: everything assigned to you across projects, grouped by when it's due. **Inbox** collects your notifications, such as assignments, mentions, and status changes.
+  </Accordion>
+
+  <Accordion title="Insights" icon="chart-line">
+    Charts for the workspace and for each project: throughput, workload, burn-up, cycle progress, and the tasks that need attention.
+  </Accordion>
+
+  <Accordion title="Iris" icon="wand-magic-sparkles">
+    The AI assistant in the side dock. Iris answers questions about your tasks, projects, and cycles using what you can see, and suggests changes that you review and apply yourself.
   </Accordion>
 
   <Accordion title="Members & roles" icon="users">
-    Invite teammates by email. Roles control what a member can see and do across the workspace.
+    Invite teammates by email. Roles control what a member can see and do across the workspace, and you can create custom roles.
   </Accordion>
 </AccordionGroup>
 
