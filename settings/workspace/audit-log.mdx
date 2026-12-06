@@ -1,0 +1,30 @@
+---
+title: "Audit log"
+sidebarTitle: "Audit log"
+description: "See who did what in your workspace, and when."
+---
+
+**Workspace Settings → Audit Log** records who did what in the workspace, and when. It's available on Pro and Business. You need **View workspace settings**.
+
+<Frame>
+  <img src="/images/guides/ws-audit.webp" alt="Audit log with filters for actor, action and date, and a list of events with time, actor, action and target" />
+</Frame>
+
+It records changes to:
+
+- the workspace and its settings
+- members, invitations and roles
+- projects, labels and statuses
+- API keys, integrations and GitHub connections
+- billing (plan changes, failed payments)
+- AI agent connections
+
+Each event shows the **Time**, **Actor**, **Action** and **Target**. The actor can be a member, an API key, an AI agent, an integration or the system. Click an event to see what changed and the raw event, including the IP address and browser.
+
+Narrow the list with the search box (events, targets, IP addresses, browsers), **Actor**, **Action** and the date filter. Tasks, comments and files created or changed with an API key are hidden by default; turn on **Show API key writes** to include them. Switch to **API requests** to see every request made with your workspace's API keys.
+
+| Plan | History kept |
+| --- | --- |
+| Free | Not available |
+| Pro | 90 days |
+| Business | 365 days |

@@ -1,0 +1,102 @@
+---
+title: "Create and edit tasks"
+sidebarTitle: "Create and edit"
+description: "Create tasks, fill in their details, attach files, comment, and duplicate tasks."
+---
+
+A task is one piece of work in a project. It has a title, a description, a status, a priority, assignees, labels and a due date, plus subtasks, attachments, comments and a history of changes.
+
+## Create a task
+
+<Steps>
+  <Step title="Open the form">
+    Click **New Task** in the top bar. The **Create New Task** dialog opens with the project you're in already picked.
+  </Step>
+  <Step title="Fill it in">
+    Type a title. Add a description and set the assignee, status, priority, labels, due date or cycle if you need them. Everything except the title can wait.
+  </Step>
+  <Step title="Create">
+    Click **Create Task**. Turn on **Add more tasks** first to keep the dialog open and add the next one right away.
+  </Step>
+</Steps>
+
+To create a task straight into a status, click **+** at the top of a board column, or **New Task** at the bottom of it. The List view has the same buttons on each status group.
+
+In the **Create New Task** dialog, a new task starts in the project's first status with **Low** priority.
+
+You need the **Create tasks** permission. Owners, Admins and Members have it by default.
+
+## Task IDs
+
+Every task gets an ID made of the project's **Project Key** and a number: `WEB-42`. Numbers count up per project. Use the ID to find a task in search, link it from GitHub (see [GitHub](/integrations/github)), or share it with your team.
+
+To copy it, click **Share** on the task and choose **Copy ID**, or right-click the task and choose **Copy ID**.
+
+If you move a task to another project, it gets a new ID in that project. See [Move a task to another project](/guides/tasks/move-archive-delete#move-a-task-to-another-project).
+
+## Task fields
+
+Open a task to see its fields in a row under the title. Click any field to change it.
+
+<Frame>
+  <img src="/images/guides/ta-task-detail.webp" alt="A task page with status, priority, assignees, due date, cycle, labels and subtask progress under the title, then the description, three subtasks and a comment that mentions a teammate" />
+</Frame>
+
+| Field | What it holds |
+| --- | --- |
+| **Status** | Where the task is in the project's workflow. The statuses come from the project (see [Statuses](/guides/statuses)). |
+| **Priority** | **Low**, **Medium**, **High** or **Urgent**. These four are fixed. |
+| **Assigned to** | Up to 5 people. Only members of the project can be assigned. |
+| **Due Date** | A calendar day, without a time. Reminders before and after it are set per project (see [Projects](/guides/projects/overview)). |
+| **Cycle** | The cycle the task is planned for (see [Cycles](/guides/cycles)). |
+| **Labels** | Workspace labels available in this project (see [Labels](/guides/labels)). |
+| **Parent** | The task this one is a subtask of. A task with subtasks shows **Progress** here instead. |
+
+### Description
+
+Click the description to edit it, then click **Save** or **Cancel**. The editor supports rich text:
+
+- Type `/` for headings, lists, a task list, quotes, code blocks, a divider, a table or an image.
+- Type `@` to mention a teammate.
+
+### Attachments
+
+Drop files on the **Attachments** section, or click **Attach**. You can also attach files to a comment.
+
+| Limit | Value |
+| --- | --- |
+| Size per file | 100 MB |
+| File types | Images (JPG, PNG, GIF, WebP, SVG, BMP, TIFF, ICO), video (MP4, WebM, MOV, AVI), documents (PDF, Word, Excel, PowerPoint, OpenDocument), text and code (TXT, CSV, MD, HTML, CSS, JS, TS, JSON, XML, YAML, SH, SQL, LOG), archives (ZIP, RAR, 7Z, GZ, TAR, TGZ) |
+| Storage per workspace | Free 5 GB, Pro 250 GB, Business 1,000 GB |
+
+Attachments count toward the workspace's storage. Deleting an attachment, or the task it belongs to, frees the space.
+
+### Comments
+
+Write in **Add a comment...** and click **Comment**, or press `Ctrl`+`Enter` (`⌘`+`Enter` on Mac). Press `C` anywhere on a task to jump to the comment box.
+
+- Type `@` to mention someone. People you mention get a notification if they're members of the project.
+- Click **Reply** under a comment to answer it in a thread.
+- You can edit and delete only your own comments, from the **⋯** menu on the comment.
+- Switch between **Newest first** and **Oldest first** in the section header.
+
+### Activity
+
+The **Activity** section at the bottom lists every change to the task: who changed the status, priority, assignees, labels, due date, title or description, and when. Moves between projects, archiving and links from GitHub show up there too.
+
+## Duplicate a task
+
+Click **⋯** on the task and choose **Duplicate task**. The **Create New Task** dialog opens with a copy of the title, description, status, priority, assignees, labels and due date. Subtasks, comments and attachments aren't copied.
+
+## Permissions
+
+| Permission | Lets you | Default roles |
+| --- | --- | --- |
+| **View tasks** | See tasks and their comments | Everyone |
+| **Create tasks** | Add new tasks | Owner, Admin, Member |
+| **Edit tasks** | Change, assign and move tasks, comment, attach files | Owner, Admin, Member |
+| **Delete tasks** | Delete tasks | Owner, Admin, Member |
+| **Archive tasks** | Move tasks to the archive | Owner, Admin, Member |
+| **Restore archived tasks** | Bring tasks back from the archive | Owner, Admin |
+
+You also need to be a member of the task's project. See [Workspace settings](/settings/workspace/overview) for roles.

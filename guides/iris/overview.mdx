@@ -1,0 +1,93 @@
+---
+title: "Iris"
+sidebarTitle: "Ask Iris"
+description: "Ask Iris, the AI assistant built into elean, about your work, and point it at the task or project you mean."
+---
+
+Iris is the AI assistant in elean. It lives in the side dock, next to whatever page you have open. Ask it to summarize a task and its discussion, find what's on your plate, check how a cycle is going, plan your week, or break work into tasks. When it suggests a change, you get a card to review, and **nothing is saved until you click Apply**.
+
+Iris is in beta.
+
+## Open Iris
+
+Click **Iris** in the sidebar, or press **Ctrl+J** (**⌘J** on a Mac) from anywhere in elean. Press it again to close the dock.
+
+The first time you open it, a short tour shows what Iris can do. Click **Skip** to go straight to the chat. To see the summary again later, click the info icon (**What Iris can do**) at the top of the dock.
+
+<Frame>
+  <img src="/images/guides/iris-panel.webp" width="420" alt="The Iris panel on a task page, with suggested questions about the task, Plan my week, and the task shown as context in the message box" />
+</Frame>
+
+Type your question and press **Enter** to send it. **Shift+Enter** adds a new line. While Iris is answering, you can click **Stop**. To start over, click **New chat** at the top of the dock.
+
+Iris answers in the language you write in.
+
+### Start from a suggestion
+
+When the chat is empty, Iris offers a few questions that fit the page you're on. Click one to send it.
+
+| Page | Suggestions |
+| --- | --- |
+| A task | Summarize the task and what was decided, break it into subtasks, what is still open in it |
+| A project | What is blocked, which tasks are overdue |
+| A cycle | How the cycle is going, which of its tasks are at risk |
+| Anywhere else | What's on your plate, what is due this week |
+
+**Plan my week** is offered on every page. See [Plan your week](/guides/iris/planning#plan-your-week).
+
+## What Iris can read
+
+Iris sees elean with your permissions, and only what you can see yourself. It can read:
+
+- tasks and their subtasks
+- comments and the task's change history
+- your own tasks
+- projects, cycles and the tasks in a cycle
+- statuses, labels and members, to match names you mention
+
+Iris knows who you are and what today's date is in your time zone. "My tasks", "assign it to me" and "due Friday" work without explaining who or when you mean.
+
+While it works, Iris shows what it's doing, for example **Reading the task** or **Looking through tasks**. Iris answers only from what it read. If something isn't there, it says so instead of guessing.
+
+## Tell Iris what you mean
+
+### The page you're on
+
+Iris knows which page you have open and treats it as "this":
+
+| Page | What "this" means |
+| --- | --- |
+| A task page | That task. The message box reads "Ask about WEB-101…" |
+| Any page of a project | That project |
+| A cycle | That cycle |
+
+The page appears as a chip in the message box. Click the **×** on the chip (**Don't use this page as context**) if your question isn't about it.
+
+### Pick a task or project with #
+
+Type **#** in the message box to point Iris at a specific task or project, wherever you are. A list opens above the message box:
+
+- right after **#**, it shows the tasks and projects you opened recently
+- keep typing to search all tasks and projects by key, title or name
+
+Use the arrow keys and **Enter**, or click, to pick one. It appears as a chip in your message, and stays there in the conversation, so Iris and you both know exactly which item you meant, even when a project's name is an ordinary word.
+
+<Frame>
+  <img src="/images/guides/iris-picker.webp" width="420" alt="The # picker open above the message box, listing recent tasks, with one picked task already shown as a chip in the message" />
+</Frame>
+
+## What Iris can't do
+
+- delete or archive tasks
+- change workspace or project settings, members or roles
+- open attachments
+- move a task under a different parent task
+- change anything without you: every change waits on a card until you click **Apply**
+
+## When Iris is paused
+
+Sometimes Iris chat is paused for a short while. The dock then shows **Iris is taking a short break**, sometimes with the time it comes back, and the message box is disabled. Your conversation stays where it was. Try again later.
+
+## Use AI agents outside elean
+
+To let Claude, Cursor or another AI agent read and update your elean tasks, connect it through MCP. See [MCP](/mcp/overview).

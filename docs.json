@@ -23,8 +23,24 @@
           {
             "group": "Work",
             "pages": [
-              "guides/tasks",
-              "guides/projects",
+              {
+                "group": "Tasks",
+                "icon": "square-check",
+                "pages": [
+                  "guides/tasks/create",
+                  "guides/tasks/subtasks",
+                  "guides/tasks/views",
+                  "guides/tasks/move-archive-delete"
+                ]
+              },
+              {
+                "group": "Projects",
+                "icon": "folder",
+                "pages": [
+                  "guides/projects/overview",
+                  "guides/projects/settings"
+                ]
+              },
               "guides/statuses",
               "guides/labels",
               "guides/cycles"
@@ -36,13 +52,35 @@
               "guides/my-tasks",
               "guides/inbox",
               "guides/insights",
-              "guides/iris"
+              {
+                "group": "Iris",
+                "icon": "wand-magic-sparkles",
+                "pages": [
+                  "guides/iris/overview",
+                  "guides/iris/suggestions",
+                  "guides/iris/planning",
+                  "guides/iris/limits",
+                  "guides/iris/improve-description"
+                ]
+              }
             ]
           },
           {
             "group": "Settings",
             "pages": [
-              "settings/workspace",
+              {
+                "group": "Workspace",
+                "icon": "gear",
+                "pages": [
+                  "settings/workspace/overview",
+                  "settings/workspace/billing",
+                  "settings/workspace/team",
+                  "settings/workspace/roles",
+                  "settings/workspace/security",
+                  "settings/workspace/audit-log",
+                  "settings/workspace/danger-zone"
+                ]
+              },
               "settings/api-keys",
               "settings/account"
             ]
@@ -155,5 +193,23 @@
   "appearance": {
     "default": "dark",
     "strict": true
-  }
+  },
+  "redirects": [
+    {
+      "source": "/settings/workspace",
+      "destination": "/settings/workspace/overview"
+    },
+    {
+      "source": "/guides/tasks",
+      "destination": "/guides/tasks/create"
+    },
+    {
+      "source": "/guides/projects",
+      "destination": "/guides/projects/overview"
+    },
+    {
+      "source": "/guides/iris",
+      "destination": "/guides/iris/overview"
+    }
+  ]
 }
