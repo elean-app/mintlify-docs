@@ -1,0 +1,99 @@
+---
+title: "Cycles"
+sidebarTitle: "Cycles"
+description: "Plan work in time-boxed cycles, add tasks to them, and track whether a cycle will finish on time."
+icon: "arrows-rotate"
+---
+
+A cycle is a time-boxed iteration, like a sprint. It has a name, optional start and end dates, and a set of tasks. A cycle belongs to one project, or it's **Workspace-wide** and can hold tasks from any project.
+
+## Where to find cycles
+
+| Page | What it shows |
+| --- | --- |
+| **Workspace → Cycles** in the sidebar | Every cycle you can see, across all projects. Filter by project or **Workspace-wide** with the **All projects** menu. |
+| A project's **Cycles** view | Cycles of that project plus workspace-wide cycles. |
+
+Cycles of private projects you can't open are hidden from both pages.
+
+<Frame>
+  <img src="/images/guides/pc-cycles.webp" alt="The workspace Cycles page with active, upcoming and completed cycles, each showing project, progress, dates, timeline and lead" />
+</Frame>
+
+Cycles are grouped into **Active**, **Upcoming** and **Completed**. Each row shows the **Project**, **Progress** (done tasks out of all tasks in the cycle), **Dates**, **Timeline** (days left, or how long until it starts) and **Lead**. **Completed** is collapsed by default.
+
+## Create a cycle
+
+<Steps>
+  <Step title="Open the form">
+    Click **New cycle** on the workspace **Cycles** page or in a project's **Cycles** view.
+  </Step>
+  <Step title="Fill in the details">
+    Enter a name and set the fields below. Only the name is required.
+  </Step>
+  <Step title="Create it">
+    Click **Create cycle**.
+  </Step>
+</Steps>
+
+| Field | What it does |
+| --- | --- |
+| **Cycle Icon** | Icon and color for the cycle. |
+| **Name** | Required. |
+| **Status** | **Upcoming** (default), **Active** or **Completed**. Decides which group the cycle is in. |
+| **Start date** / **End date** | Optional. The end date can't be before the start date. Without both dates there's no timeline, pace or burn-up. |
+| **Description** | What the cycle is about. |
+| **Project Leader** | The cycle's lead. |
+| **Project** | A project, or **Workspace-wide**. Shown on the workspace **Cycles** page. A cycle created in a project's **Cycles** view belongs to that project. |
+
+You need the **Manage cycles** permission to create, edit or delete cycles. Owners and Admins have it by default.
+
+## Move a cycle between active, upcoming and completed
+
+elean doesn't change a cycle's status on its own, even when its dates pass. To start or close a cycle, open **⋯** on its row, choose **Edit**, and change **Status**.
+
+## Add tasks to a cycle
+
+Add tasks from the task itself:
+
+- **On an existing task:** open it and set the **Cycle** field.
+- **On a new task:** pick a cycle in the new task form.
+
+The picker lists the cycles of the task's project and workspace-wide cycles. Choose **None** to take a task out of a cycle.
+
+On a project's board, filter by **Cycle** to see only the tasks in one cycle.
+
+## Track a cycle
+
+Click a cycle to open its overview. The header shows its status, project, dates and lead.
+
+<Frame>
+  <img src="/images/guides/pc-cycle-overview.webp" alt="Cycle overview with Progress, Time elapsed, Pace, In progress and Overdue at the top, a burn-up chart and a Needs attention list" />
+</Frame>
+
+| Stat | What it shows |
+| --- | --- |
+| **Progress** | Share of tasks that are done, split into done, in progress and to do. |
+| **Time elapsed** | How much of the cycle's time has passed and how many days are left. Upcoming cycles show **Starts in**, completed ones show **Ended**. |
+| **Pace** | **On track**, **At risk** or **Behind**, with a forecast of when the work will be done at the current pace. Completed cycles show **Finished** or **Unfinished**. |
+| **In progress** | Tasks in progress, and how many are still to do. |
+| **Overdue** | Overdue tasks out of the open ones. |
+
+Below the stats:
+
+- **Burn-up** compares done work with the cycle's scope, an ideal line and a forecast. It needs a start and end date.
+- **Needs attention** lists tasks that are overdue, stale or unassigned.
+- **Workload** shows open tasks per person, by priority.
+- **Tasks** lists the cycle's tasks, grouped by stage (In Progress, To Do, Done).
+
+### Behind schedule
+
+An active cycle is behind schedule when its progress trails the time elapsed by more than 20 percentage points. For example, a cycle that's 70% through its time with 40% of tasks done is behind. Its progress bar turns red on the list, and **Pace** shows **Behind**.
+
+**At risk** means the cycle isn't that far behind yet, but at the current pace the work would finish after the end date.
+
+## Edit or delete a cycle
+
+Open **⋯** on the cycle's row, or use the buttons on its overview, and choose **Edit** or **Delete**.
+
+Deleting a cycle doesn't delete its tasks. They stay in their projects.

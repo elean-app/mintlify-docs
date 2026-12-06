@@ -17,9 +17,15 @@ elean can post task events straight into a Discord channel as rich embeds — ne
     Click **Connect**. You'll be redirected to Discord to authorize elean and pick the server and channel that should receive updates.
   </Step>
   <Step title="Choose events">
-    Back in elean, select which events should be sent to that channel (see below). You can change this at any time.
+    Back in elean, the channel is connected and receives task created, assigned, status, priority and comment events from all projects. To change that, open the **⋯** menu next to the connection and click **Edit**: pick the **Events** and projects, then click **Save**. You can change this at any time.
   </Step>
 </Steps>
+
+<Frame>
+  <img src="/images/guides/im-discord.webp" alt="Workspace Settings, Integrations, Discord: a connected channel open for editing, with its project scope, webhook URL and event checkboxes" />
+</Frame>
+
+You need the **Manage integrations** permission to connect or change Discord channels. Use the switch next to a connection to pause it without removing it.
 
 elean never sees your Discord credentials — the connection uses Discord's OAuth `webhook.incoming` scope, which only grants permission to post messages to the single channel you picked.
 
@@ -44,7 +50,7 @@ The number of Discord channel connections per workspace depends on your plan:
 | Plan | Discord connections |
 | --- | --- |
 | Free | 5 |
-| Pro | 15 |
+| Pro | Unlimited |
 | Business | Unlimited |
 
 <Note>
@@ -53,4 +59,4 @@ The number of Discord channel connections per workspace depends on your plan:
 
 ## Disconnecting
 
-Remove a connection from **Workspace Settings → Integrations → Discord → Disconnect**. This deletes the stored webhook — no further events will be sent, and you can reconnect at any time.
+Remove a connection from **Workspace Settings → Integrations → Discord**: open the **⋯** menu next to the connection and click **Remove**. This deletes the stored webhook and the connection's delivery history — no further events will be sent, and you can reconnect at any time.

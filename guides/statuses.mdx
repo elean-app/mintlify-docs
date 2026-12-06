@@ -1,0 +1,90 @@
+---
+title: "Statuses"
+sidebarTitle: "Statuses"
+description: "Set up the statuses tasks move through, for new projects and for each project on its own."
+icon: "circle-half-stroke"
+---
+
+Every task has a status, like **Backlog**, **In Review** or **Done**. Each status belongs to one of three stages: **To Do**, **In Progress** or **Done**. You name the statuses and pick their colors. The stage decides what a status means to elean.
+
+## Stages
+
+| Stage | What it means |
+| --- | --- |
+| **To Do** | Work that hasn't started. New subtasks start in the first To Do status. |
+| **In Progress** | Work that's underway. |
+| **Done** | Finished work. Moving a task into a Done status marks it completed, and moving it out reopens it. |
+
+Each stage needs at least one status. Your tasks that reached Done in the last 7 days show under **Recently done** in [My Tasks](/guides/my-tasks). Only Done tasks are archived automatically (see [Tasks](/guides/tasks#archive-restore-and-delete)).
+
+## Statuses for new projects
+
+**Workspace Settings → Statuses** holds the starting set, under the heading **Task Statuses**. A new project gets a copy of these statuses when it's created. Existing projects keep their own, so changing the starting set never changes a project that already exists.
+
+A new workspace starts with **To Do**, **In Progress**, **Ready for Review**, **Reviewed** and **Done**.
+
+Anyone with the **View workspace settings** permission can see the starting set. Changing it needs **Manage workspace settings** (Owners and Admins by default). You add, edit, reorder and delete statuses here the same way as in a project, described below.
+
+## Change a project's statuses
+
+Open the project's settings (hover over the project in the sidebar, click **⋯** and choose **Settings**), then choose **Task Statuses**. Statuses are grouped by stage.
+
+<Frame>
+  <img src="/images/guides/ta-statuses.webp" alt="Task Statuses settings with Backlog and Todo under To Do, In Progress, In Review and QA under In Progress, and Done and Released under Done" />
+</Frame>
+
+You need the **Manage statuses** permission to change a project's statuses. Owners and Admins have it by default.
+
+### Add a status
+
+<Steps>
+  <Step title="Open the form">
+    Click **Add status**.
+  </Step>
+  <Step title="Fill it in">
+    Pick the **Stage**, a color and a name.
+  </Step>
+  <Step title="Save">
+    Click **Add**. The status appears at the end of its stage.
+  </Step>
+</Steps>
+
+### Rename or recolor a status
+
+Click **⋯** next to the status, choose **Edit status**, change the name or color and click **Save**.
+
+### Reorder or change the stage
+
+Drag a status by its handle to reorder it within its stage, or drop it into another stage to move it there. Every task in that status moves with it.
+
+When the move goes into or out of **Done**, elean asks you to confirm first, because it changes the tasks:
+
+- Into **Done**: its tasks are marked as completed.
+- Out of **Done**: its tasks are reopened and lose their completion date.
+
+The last status in a stage can't be moved or deleted. elean shows **Each stage needs at least one status.**
+
+### Delete a status
+
+<Steps>
+  <Step title="Pick the status">
+    Click **⋯** next to it and choose **Delete status**.
+  </Step>
+  <Step title="Move its tasks">
+    Pick a status from **Reassign tasks to...**. Only statuses in the same stage are offered, so the tasks keep their stage.
+  </Step>
+  <Step title="Confirm">
+    Click **Delete**. Tasks in the deleted status move to the one you picked.
+  </Step>
+</Steps>
+
+## Where statuses show up
+
+| Place | How statuses are used |
+| --- | --- |
+| Board | One column per status, in stage order. Drag a card to another column to change its status. Turn off **Show empty columns** in **Display** to hide statuses with no tasks. |
+| List | One group per status when **Grouping** is set to **Status**. |
+| [My Tasks](/guides/my-tasks) | Your tasks that reached a Done status in the last 7 days appear under **Recently done**. |
+| [GitHub](/integrations/github) | Workflow rules move tasks to a status you pick. Deleting a status also removes the rules that move tasks to it. |
+
+The status picker on a task and the right-click menu list the statuses of the task's project. **Move to project** lists the statuses of the project you move the task to.

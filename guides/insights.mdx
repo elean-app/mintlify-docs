@@ -1,0 +1,110 @@
+---
+title: "Insights"
+sidebarTitle: "Insights"
+description: "See how work moves across your workspace or a single project: throughput, what needs attention, project health and workload."
+icon: "chart-column"
+---
+
+Insights turns your tasks into a few numbers and charts that answer everyday questions: are we finishing more than we start, what's slipping, which project needs a look, and who has too much on their plate. There are two views:
+
+- **Workspace Insights** covers every project you can see. Open it from **Insights** under **Workspace** in the sidebar.
+- **Project Insights** covers one project. Open it from the project's **Insights** tab in the sidebar.
+
+<Frame>
+  <img src="/images/guides/mi-insights.webp" alt="Workspace Insights for the last 30 days: KPI cards, the Throughput chart, the Needs attention list and the Projects table with health" />
+</Frame>
+
+## Who can see Insights
+
+| View | Who can open it |
+| --- | --- |
+| Workspace Insights | Members with the **Owner** or **Admin** role |
+| Project Insights | Anyone who can see the project |
+
+Workspace Insights only counts projects you can see. Private projects you're not a member of are left out, unless your role can edit projects.
+
+Insights is available on every plan.
+
+## Pick a time range
+
+Choose **7d**, **30d** or **90d** in the top right. The default is 30 days. Every number is compared with the period of the same length right before it, as the line on the left says: "Last 30 days, compared with the 30 before".
+
+The range is part of the page's address, so a link you share opens on the same range.
+
+## Workspace Insights
+
+### Key numbers
+
+| Card | What it shows |
+| --- | --- |
+| **Completed** | Tasks completed in the range, with the change against the previous period |
+| **Created** | Tasks created in the range. The badge shows the net: created minus completed |
+| **Open** | Open tasks right now, across all projects |
+| **Time to done** | Median time from creating a task to completing it, for tasks completed in the range |
+| **Overdue** | Open tasks past their due date, out of all open tasks |
+
+How to read the **Created** badge: a positive net (for example **+6 net**) means more work came in than got done, so the backlog grew. A negative net means the backlog is shrinking. Hover over the badge for a plain-language explanation.
+
+When the previous period had fewer than five tasks, the change shows as a plain difference (+2) instead of a percentage, because a jump from 1 to 2 would read as +100%.
+
+### Throughput
+
+Bars for tasks **Completed** and **Created** per day. On the 90-day range the bars are grouped by week. Completed bars that keep up with or outgrow created bars mean the team is keeping pace.
+
+### Needs attention
+
+Open tasks that probably need someone to act. Each task is listed for one reason:
+
+| Reason | Meaning |
+| --- | --- |
+| **Overdue** | The due date has passed |
+| **Stale** | The task is in progress but hasn't been updated for 7 days |
+| **Unassigned** | The task has **High** or **Urgent** priority and nobody is assigned |
+
+Click a reason above the list to show only those tasks, and click it again to show all. Click a task to open it.
+
+### Projects
+
+Every project with its **Progress** (done out of all tasks), **Activity** (tasks completed per day in the range), **Open** and **Overdue** counts, **Lead** and **Health**. Projects that need a look come first. Archived projects are collapsed under a line at the bottom. Click a project to open its Insights.
+
+Health is worked out like this:
+
+| Health | When |
+| --- | --- |
+| **At risk** | 10% or more of the project's open tasks are overdue |
+| **Stale** | No task in the project has changed for 14 days |
+| **On track** | Neither of the above, or the project has no open tasks |
+| **Done** | The project's status is done |
+| **Archived** | The project is archived |
+
+### Workload
+
+Open tasks per person, as a bar split by priority (**Urgent**, **High**, **Medium**, **Low**), with their overdue count. Unassigned open tasks get their own row at the top. Members with no open tasks are summed up in one line at the end.
+
+Use it to spot who is overloaded before you assign more, and to find urgent work nobody has picked up.
+
+## Project Insights
+
+Project Insights shows the project's **Health** at the top of the page, and the same kind of cards as the workspace view, adjusted for one project:
+
+| Card | What it shows |
+| --- | --- |
+| **Progress** | Share of the project's tasks that are done, with a bar split by status |
+| **Completed** | Tasks completed in the range |
+| **Scope added** | Tasks created in the range, with the net against completed tasks |
+| **Time to done** | Median time from creating a task to completing it |
+| **Overdue** | Open tasks past their due date |
+
+### Burn-up
+
+Two lines over the range: **Scope** (all tasks in the project) and **Done** (completed tasks). When the lines get closer, the project is closing in on done. When **Scope** climbs as fast as **Done**, new work is arriving as fast as it gets finished.
+
+Above the chart, elean projects a finish date from the pace in the selected range: "At this pace, open work is done by" a date. If nothing was completed in the range, there's no forecast yet.
+
+### Cycles
+
+The project's four most recent cycles with their progress. The active cycle is marked. Below the list, **Velocity** shows the average number of tasks done per completed cycle. Click a cycle to open it. See [Cycles](/guides/cycles).
+
+### Needs attention and Workload
+
+These work like the workspace view, limited to the project. Workload lists the project's members.

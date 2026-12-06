@@ -9,51 +9,47 @@ elean is a task and project management platform built for teams that want a fast
 
 ## Core concepts
 
-<AccordionGroup>
-  <Accordion title="Workspace" icon="building">
-    The top-level container for your team. Members, roles, billing, and workspace-wide settings (labels, default statuses, security, integrations, API keys, audit log) live here.
-  </Accordion>
+<CardGroup cols={2}>
+  <Card title="Workspace" icon="building" href="/settings/workspace">
+    Your team's home: members, roles, billing, and workspace-wide settings.
+  </Card>
 
-  <Accordion title="Project" icon="folder">
-    Where tasks live. Each project has a short key (for example `WEB`) that prefixes its task IDs, like `WEB-42`. A project has its own statuses, members, visibility, and due-date reminders.
-  </Accordion>
+  <Card title="Project" icon="folder" href="/guides/projects">
+    Where tasks live. Its short key prefixes task IDs, like `WEB-42`.
+  </Card>
 
-  <Accordion title="Task" icon="list-check">
-    The unit of work: title, description, status, priority (Low, Medium, High, or Urgent), assignees, labels, due date, attachments, and comments.
-  </Accordion>
+  <Card title="Task" icon="list-check" href="/guides/tasks">
+    The unit of work, with status, priority, assignees, labels, due date, and comments. Split it into subtasks one level deep.
+  </Card>
 
-  <Accordion title="Subtask" icon="sitemap">
-    A task nested under another task. Create a new one or link an existing task. Nesting is one level deep: a subtask can't have subtasks of its own.
-  </Accordion>
+  <Card title="Statuses" icon="table-columns" href="/guides/statuses">
+    Each project's workflow, grouped into To Do, In Progress, and Done.
+  </Card>
 
-  <Accordion title="Statuses" icon="table-columns">
-    Every status belongs to one of three stages: To Do, In Progress, or Done. The statuses in **Workspace Settings → Statuses** are the starting set for new projects. After that, each project edits its own in **Project settings → Task Statuses**.
-  </Accordion>
+  <Card title="Labels" icon="tag" href="/guides/labels">
+    Shared across the workspace, available in every project or only the ones you choose.
+  </Card>
 
-  <Accordion title="Labels" icon="tag">
-    Labels are shared across the workspace. Each label is available in every project or only in the projects you choose. Manage them in **Workspace Settings → Labels**.
-  </Accordion>
+  <Card title="Cycles" icon="arrows-rotate" href="/guides/cycles">
+    Time-boxed iterations, like sprints, for one project or the whole workspace.
+  </Card>
 
-  <Accordion title="Cycle" icon="arrows-rotate">
-    A time-boxed iteration with a start and end date. A cycle belongs to one project or to the whole workspace. Cycles are grouped as Active, Upcoming, and Completed.
-  </Accordion>
+  <Card title="My Tasks and Inbox" icon="inbox" href="/guides/my-tasks">
+    Everything assigned to you, grouped by when it's due, and your notifications.
+  </Card>
 
-  <Accordion title="My Tasks and Inbox" icon="inbox">
-    **My Tasks** is your home page: everything assigned to you across projects, grouped by when it's due. **Inbox** collects your notifications, such as assignments, mentions, and status changes.
-  </Accordion>
+  <Card title="Insights" icon="chart-line" href="/guides/insights">
+    Throughput, workload, burn-up, and the tasks that need attention.
+  </Card>
 
-  <Accordion title="Insights" icon="chart-line">
-    Charts for the workspace and for each project: throughput, workload, burn-up, cycle progress, and the tasks that need attention.
-  </Accordion>
+  <Card title="Iris" icon="wand-magic-sparkles" href="/guides/iris">
+    The AI assistant that answers questions about your work and suggests changes you apply yourself.
+  </Card>
 
-  <Accordion title="Iris" icon="wand-magic-sparkles">
-    The AI assistant in the side dock. Iris answers questions about your tasks, projects, and cycles using what you can see, and suggests changes that you review and apply yourself.
-  </Accordion>
-
-  <Accordion title="Members & roles" icon="users">
-    Invite teammates by email. Roles control what a member can see and do across the workspace, and you can create custom roles.
-  </Accordion>
-</AccordionGroup>
+  <Card title="Members and roles" icon="users" href="/settings/workspace#team">
+    Invite teammates by email. Roles control what each person can see and do.
+  </Card>
+</CardGroup>
 
 ## Where to start
 
@@ -62,15 +58,15 @@ elean is a task and project management platform built for teams that want a fast
     Create a workspace, project, and your first task in a few minutes.
   </Card>
 
+  <Card title="Work with tasks" icon="list-check" href="/guides/tasks">
+    Create, assign, organize, and move tasks, and split them into subtasks.
+  </Card>
+
   <Card title="Connect an AI agent" icon="robot" href="/mcp/overview">
     Let Claude Code, Cursor, or any MCP client read and write tasks for you.
   </Card>
 
   <Card title="Connect your tools" icon="plug" href="/integrations/github">
     Link GitHub pull requests to tasks, or send task events to Discord and webhooks.
-  </Card>
-
-  <Card title="Public API" icon="code" href="/api-reference/introduction">
-    Integrate elean into your own scripts and tools.
   </Card>
 </CardGroup>
