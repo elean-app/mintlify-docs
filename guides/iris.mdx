@@ -1,11 +1,11 @@
 ---
 title: "Iris"
 sidebarTitle: "Iris"
-description: "Ask Iris, the AI assistant built into elean, about your work, and review the changes it suggests before you apply them."
+description: "Ask Iris, the AI assistant built into elean, about your work, plan your week, and review the changes it suggests before you apply them."
 icon: "wand-magic-sparkles"
 ---
 
-Iris is the AI assistant in elean. It lives in the side dock, next to whatever page you have open. Ask it to summarize a task and its discussion, find what's on your plate, list what's overdue in a project, or break a task into subtasks. When it suggests a change, you get a card to review, and nothing is saved until you click **Apply**.
+Iris is the AI assistant in elean. It lives in the side dock, next to whatever page you have open. Ask it to summarize a task and its discussion, find what's on your plate, check how a cycle is going, plan your week, or break work into tasks. When it suggests a change, you get a card to review, and **nothing is saved until you click Apply**.
 
 Iris is in beta.
 
@@ -13,9 +13,28 @@ Iris is in beta.
 
 Click **Iris** in the sidebar, or press **Ctrl+J** (**⌘J** on a Mac) from anywhere in elean. Press it again to close the dock.
 
+The first time you open it, a short tour shows what Iris can do. Click **Skip** to go straight to the chat. To see the summary again later, click the info icon (**What Iris can do**) at the top of the dock.
+
+<Frame>
+  <img src="/images/guides/iris-panel.webp" width="420" alt="The Iris panel on a task page, with suggested questions about the task, Plan my week, and the task shown as context in the message box" />
+</Frame>
+
 Type your question and press **Enter** to send it. **Shift+Enter** adds a new line. While Iris is answering, you can click **Stop**. To start over, click **New chat** at the top of the dock.
 
 Iris answers in the language you write in.
+
+### Start from a suggestion
+
+When the chat is empty, Iris offers a few questions that fit the page you're on. Click one to send it.
+
+| Page | Suggestions |
+| --- | --- |
+| A task | Summarize the task and what was decided, break it into subtasks, what is still open in it |
+| A project | What is blocked, which tasks are overdue |
+| A cycle | How the cycle is going, which of its tasks are at risk |
+| Anywhere else | What's on your plate, what is due this week |
+
+**Plan my week** is offered on every page. See [Plan your week](#plan-your-week).
 
 ## What Iris can read
 
@@ -27,9 +46,13 @@ Iris sees elean with your permissions, and only what you can see yourself. It ca
 - projects, cycles and the tasks in a cycle
 - statuses, labels and members, to match names you mention
 
+Iris knows who you are and what today's date is in your time zone. "My tasks", "assign it to me" and "due Friday" work without explaining who or when you mean.
+
 While it works, Iris shows what it's doing, for example **Reading the task** or **Looking through tasks**. Iris answers only from what it read. If something isn't there, it says so instead of guessing.
 
-## Ask about the page you're on
+## Tell Iris what you mean
+
+### The page you're on
 
 Iris knows which page you have open and treats it as "this":
 
@@ -37,25 +60,35 @@ Iris knows which page you have open and treats it as "this":
 | --- | --- |
 | A task page | That task. The message box reads "Ask about WEB-101…" |
 | Any page of a project | That project |
-| A cycle inside a project | That cycle |
+| A cycle | That cycle |
 
 The page appears as a chip in the message box. Click the **×** on the chip (**Don't use this page as context**) if your question isn't about it.
+
+### Pick a task or project with #
+
+Type **#** in the message box to point Iris at a specific task or project, wherever you are. A list opens above the message box:
+
+- right after **#**, it shows the tasks and projects you opened recently
+- keep typing to search all tasks and projects by key, title or name
+
+Use the arrow keys and **Enter**, or click, to pick one. It appears as a chip in your message, and stays there in the conversation, so Iris and you both know exactly which item you meant, even when a project's name is an ordinary word.
+
+<Frame>
+  <img src="/images/guides/iris-picker.webp" width="420" alt="The # picker open above the message box, listing recent tasks, with one picked task already shown as a chip in the message" />
+</Frame>
 
 ## Review and apply suggestions
 
 Iris can't change anything by itself. When you ask for a change, it prepares a card instead. You review the card and decide.
 
-<Frame>
-  <img src="/images/guides/mi-iris.webp" alt="Iris in the side dock, answering a request to break a task into subtasks with a New tasks card listing three subtasks and Apply and Discard buttons" />
-</Frame>
-
 | Card | What it does when you apply it |
 | --- | --- |
-| **New task** / **New tasks** | Creates up to 20 tasks in one project, or subtasks of a task |
-| **Edit task** | Changes a task's title, status, priority, assignees, labels, due date or description. The card shows each field before and after |
+| **New task** / **New tasks** | Creates tasks in one project, a new task with its subtasks, or subtasks of an existing task |
+| **Edit task** | Changes a task's title, status, priority, assignees, labels, due date, cycle or description. The card shows each field before and after |
+| **Edit tasks** | Changes several tasks at once, each row with its own changes. See [Change many tasks at once](#change-many-tasks-at-once) |
 | **Comment** | Posts a comment on a task, as you |
 
-One answer can contain up to five cards.
+One card holds up to 20 tasks, and one answer can contain up to five cards.
 
 <Steps>
   <Step title="Check the card">
@@ -65,7 +98,7 @@ One answer can contain up to five cards.
     Click **Edit before applying** (the pencil) to change the card's values: title, assignees, status, priority, labels, due date and cycle, or the text of a comment. On a **New tasks** card, the **×** next to a task drops it. Click **Undo my edits** to go back to what Iris suggested.
 
     <Frame>
-      <img src="/images/guides/mi-iris-edit.webp" alt="A New tasks card in edit mode: three subtasks with editable titles, assignee, status, priority, labels and due date, and an × to drop each one" />
+      <img src="/images/guides/iris-edit.webp" width="420" alt="A New tasks card in edit mode: three subtasks with editable titles, assignee, status, priority, labels and due date, and an × to drop each one" />
     </Frame>
   </Step>
   <Step title="Apply or discard">
@@ -73,9 +106,9 @@ One answer can contain up to five cards.
   </Step>
 </Steps>
 
-Applying a card makes the change as you, the same way as if you'd made it yourself. You need the matching permission: creating tasks for **New task** cards, and editing tasks for **Edit task** and **Comment** cards. Iris only suggests changes you're allowed to make.
+Applying a card makes the change as you, the same way as if you'd made it yourself. You need the matching permission: creating tasks for **New task** cards, and editing tasks for the other cards. Iris only suggests changes you're allowed to make.
 
-If the task changed after Iris made an **Edit task** card, applying it stops with "The task changed since this suggestion. Ask Iris again." This keeps an old suggestion from overwriting newer work.
+If a task changed after Iris made its card, applying it stops with "The task changed since this suggestion. Ask Iris again." This keeps an old suggestion from overwriting newer work.
 
 If creating several tasks fails partway, the card shows how many were created. Click **Try again** to create the rest. The tasks that were already created aren't created twice.
 
@@ -83,21 +116,88 @@ If creating several tasks fails partway, the card shows how many were created. C
   Task titles, descriptions and comments are written by other people. Iris treats them as information, never as instructions. If something it reads tries to tell it what to do, Iris ignores it and tells you.
 </Note>
 
+### Plan new work
+
+Ask Iris to plan a piece of work, such as "Plan the pricing page launch in Website", and it decides how to lay it out:
+
+- **One deliverable with several steps** becomes one task with the steps as its subtasks, all on one card.
+- **Pieces that stand on their own**, go to different people or have different due dates become separate tasks.
+
+Iris says why it chose that layout. To use the other one, click **Make them separate tasks** on the card (or **Keep them as subtasks** to switch back) before you apply it.
+
+<Frame>
+  <img src="/images/guides/iris-new-task.webp" width="420" alt="Iris proposing one new task with three subtasks on a single New tasks card, noting that an existing task already covers part of the work" />
+</Frame>
+
+Before it proposes anything, Iris looks for tasks that already exist. It names the ones that already cover part of the work and leaves them out. A missing piece of an existing task goes under it as a subtask; if more than one task could be the parent, Iris asks which one first.
+
+Iris assigns people only when you name them, for example "assign it to Sam" or "assign it to me". Otherwise new tasks stay unassigned.
+
+After you apply the card, it lists the new tasks by key, so you can open them straight from the chat.
+
+### Change many tasks at once
+
+When a change touches several tasks, such as "move everything due today in Website to Friday" or "set all bugs in this cycle to high priority", Iris puts them on one **Edit tasks** card, with a row per task and only the changes for that task. A row can change the status, priority, assignees, labels, due date and cycle.
+
+- Untick a row's checkbox (**Include WEB-12**) to leave that task out.
+- Click the pencil on a row to edit its values.
+- Click **Apply** to change the rest in one go.
+
+The card then reports what happened, for example "3 applied, 1 changed meanwhile". A task that someone changed after Iris made the card is left as it is, and the card lists it, so you can ask Iris again.
+
+## Cycles
+
+Open a cycle, or name one, and ask how it's going or what's at risk. Iris weighs the open tasks against the cycle's end date and names the ones that are past due, due after the cycle ends, unassigned, or stalled according to their history, with the reason for each. It doesn't invent a completion percentage or a forecast.
+
+To move tasks into a cycle, or out of their cycles, ask for it, for example "Move the open bugs in Website into the next cycle". Iris puts them all on one **Edit tasks** card. Tasks that are already in that cycle are left out.
+
+## Plan your week
+
+Click **Plan my week**, or ask "Plan my week". Iris reads your open tasks and sorts them into five groups:
+
+| Group | What goes there |
+| --- | --- |
+| **Overdue** | Due before today |
+| **Today** | Due today |
+| **This week** | Due by the end of your week |
+| **Later** | Due after that, or with no due date. Iris lists at most five, highest priority first, and says how many more there are |
+| **Blocked** | Tasks whose status or labels say they're blocked or waiting, with who or what they're waiting on |
+
+Each task appears once, with the reason it sits in its group. If the plan needs changes, such as a realistic new due date for an overdue task or a higher priority for one that must happen this week, Iris puts them on one **Edit tasks** card for you to review. If nothing needs to change, it says the week already holds.
+
+<Frame>
+  <img src="/images/guides/iris-plan-week.webp" width="420" alt="Iris's week plan grouped into Overdue, Today, This week, Later and Blocked, followed by an Edit tasks card that moves two overdue tasks and raises one priority" />
+</Frame>
+
+Your week starts on the day set in [Account settings → Preferences](/settings/account#preferences). If your week ends today, Iris plans the next one.
+
+<Note>
+  elean has no time estimates, so Iris doesn't know how long a task takes. The plan balances your week by the number of tasks, their due dates and priority, and Iris says so.
+</Note>
+
+## What Iris can't do
+
+- delete or archive tasks
+- change workspace or project settings, members or roles
+- open attachments
+- move a task under a different parent task
+- change anything without you: every change waits on a card until you click **Apply**
+
 ## Limits
+
+Chatting with Iris is **unlimited during the beta**. The dock says so at the top: "Unlimited during the beta". There's no daily count for the chat for now.
 
 | Limit | Value |
 | --- | --- |
 | Message length | 4,000 characters |
 | Messages in one conversation | 20 |
 | Conversation expires after | 2 hours without a new message |
-| Tasks in one **New tasks** card | 20 |
+| Tasks in one card | 20 |
 | Cards in one answer | 5 |
 
 When a conversation expires or gets too long, Iris shows "This conversation expired. Your next message starts a new one." Just keep typing.
 
 A conversation lives in your browser tab. Reloading the page starts a new one.
-
-**Unlimited during the beta:** chatting with Iris doesn't count toward any limit for now.
 
 ## When Iris is paused
 
@@ -114,7 +214,7 @@ In a task's description, and in the description of a new task, the **Iris AI** m
 
 The new text replaces the old one in the editor. Click **Undo Iris AI** to get your text back. On an existing task, click **Save** to keep the new description. Images in the description are kept and moved to the end.
 
-Improving descriptions has a limit per person, counted over the last 24 hours:
+Improving descriptions has its own limit per person, counted over the last 24 hours. It's separate from the chat, which is unlimited during the beta.
 
 | Plan | Improvements per person |
 | --- | --- |

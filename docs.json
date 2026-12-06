@@ -9,15 +9,6 @@
   },
   "favicon": "/images/favicon.ico",
   "navigation": {
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Changelog",
-          "icon": "book-open-cover",
-          "href": "https://elean.app/changelog"
-        }
-      ]
-    },
     "tabs": [
       {
         "tab": "Guides",
@@ -131,7 +122,12 @@
     "dark": "/images/logo-alt.svg"
   },
   "navbar": {
-    "links": [],
+    "links": [
+      {
+        "label": "Changelog",
+        "href": "https://elean.app/changelog"
+      }
+    ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
