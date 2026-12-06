@@ -1,0 +1,42 @@
+---
+title: "Move, archive and delete tasks"
+sidebarTitle: "Move, archive and delete"
+description: "Move a task to another project, archive and restore it, or delete it."
+---
+
+Move a task to another project, archive it when it's done, or delete it for good.
+
+## Move a task to another project
+
+<Steps>
+  <Step title="Open the menu">
+    On the task, click **⋯** and choose **Move to project**.
+  </Step>
+  <Step title="Pick the target">
+    Choose the **Project** and the **Status** the task should land in. You can only move to projects you're a member of.
+  </Step>
+  <Step title="Choose subtasks">
+    If the task has subtasks, pick which ones move with **Move subtasks**, and a status for each.
+  </Step>
+  <Step title="Move">
+    Click **Move task**.
+  </Step>
+</Steps>
+
+The task gets a new ID in the target project. The dialog warns you with **Task ID will change from WEB-42 after move.** Old links that use the previous ID stop working. A subtask you move on its own becomes a regular task in the target project.
+
+Archived tasks can't be moved. Restore them first.
+
+## Archive, restore and delete
+
+Archiving hides a finished task from the board without losing it. Deleting removes it for good.
+
+| Action | How | Who can do it by default |
+| --- | --- | --- |
+| Archive | **⋯ → Archive task** on the task, or right-click → **Archive** | Owners, Admins and Members (**Archive tasks**) |
+| Restore | **⋯ → Restore task**, or right-click → **Restore** | Owners and Admins (**Restore archived tasks**) |
+| Delete | **⋯ → Delete Task**, or right-click → **Delete** | Owners, Admins and Members (**Delete tasks**) |
+
+- **The project Archive.** To see a project's archived tasks, hover over the project in the sidebar, click **⋯** and choose **Archive**. Archived tasks are read-only until you restore them.
+- **Automatic archiving.** A project can archive done tasks on its own after a set number of days. Set it with **Auto-archive after (days)** in the project's settings (see [Projects](/guides/projects/overview)). Tasks archived this way show **Archived automatically**.
+- **Deleting** can't be undone. The task's comments, attachments and history go with it.

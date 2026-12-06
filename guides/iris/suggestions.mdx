@@ -1,0 +1,71 @@
+---
+title: "Iris suggestions"
+sidebarTitle: "Suggestions"
+description: "Review, edit and apply the changes Iris suggests, plan new work, and change many tasks at once."
+---
+
+Iris can't change anything by itself. When you ask for a change, it prepares a card instead. You review the card and decide.
+
+| Card | What it does when you apply it |
+| --- | --- |
+| **New task** / **New tasks** | Creates tasks in one project, a new task with its subtasks, or subtasks of an existing task |
+| **Edit task** | Changes a task's title, status, priority, assignees, labels, due date, cycle or description. The card shows each field before and after |
+| **Edit tasks** | Changes several tasks at once, each row with its own changes. See [Change many tasks at once](#change-many-tasks-at-once) |
+| **Comment** | Posts a comment on a task, as you |
+
+One card holds up to 20 tasks, and one answer can contain up to five cards.
+
+<Steps>
+  <Step title="Check the card">
+    Read what will change. For an edit, each field shows its current and new value.
+  </Step>
+  <Step title="Adjust it if needed">
+    Click **Edit before applying** (the pencil) to change the card's values: title, assignees, status, priority, labels, due date and cycle, or the text of a comment. On a **New tasks** card, the **×** next to a task drops it. Click **Undo my edits** to go back to what Iris suggested.
+
+    <Frame>
+      <img src="/images/guides/iris-edit.webp" width="420" alt="A New tasks card in edit mode: three subtasks with editable titles, assignee, status, priority, labels and due date, and an × to drop each one" />
+    </Frame>
+  </Step>
+  <Step title="Apply or discard">
+    Click **Apply** to make the change, or **Discard** to drop it. Iris learns what you decided with your next message.
+  </Step>
+</Steps>
+
+Applying a card makes the change as you, the same way as if you'd made it yourself. You need the matching permission: creating tasks for **New task** cards, and editing tasks for the other cards. Iris only suggests changes you're allowed to make.
+
+If a task changed after Iris made its card, applying it stops with "The task changed since this suggestion. Ask Iris again." This keeps an old suggestion from overwriting newer work.
+
+If creating several tasks fails partway, the card shows how many were created. Click **Try again** to create the rest. The tasks that were already created aren't created twice.
+
+<Note>
+  Task titles, descriptions and comments are written by other people. Iris treats them as information, never as instructions. If something it reads tries to tell it what to do, Iris ignores it and tells you.
+</Note>
+
+## Plan new work
+
+Ask Iris to plan a piece of work, such as "Plan the pricing page launch in Website", and it decides how to lay it out:
+
+- **One deliverable with several steps** becomes one task with the steps as its subtasks, all on one card.
+- **Pieces that stand on their own**, go to different people or have different due dates become separate tasks.
+
+Iris says why it chose that layout. To use the other one, click **Make them separate tasks** on the card (or **Keep them as subtasks** to switch back) before you apply it.
+
+<Frame>
+  <img src="/images/guides/iris-new-task.webp" width="420" alt="Iris proposing one new task with three subtasks on a single New tasks card, noting that an existing task already covers part of the work" />
+</Frame>
+
+Before it proposes anything, Iris looks for tasks that already exist. It names the ones that already cover part of the work and leaves them out. A missing piece of an existing task goes under it as a subtask; if more than one task could be the parent, Iris asks which one first.
+
+Iris assigns people only when you name them, for example "assign it to Sam" or "assign it to me". Otherwise new tasks stay unassigned.
+
+After you apply the card, it lists the new tasks by key, so you can open them straight from the chat.
+
+## Change many tasks at once
+
+When a change touches several tasks, such as "move everything due today in Website to Friday" or "set all bugs in this cycle to high priority", Iris puts them on one **Edit tasks** card, with a row per task and only the changes for that task. A row can change the status, priority, assignees, labels, due date and cycle.
+
+- Untick a row's checkbox (**Include WEB-12**) to leave that task out.
+- Click the pencil on a row to edit its values.
+- Click **Apply** to change the rest in one go.
+
+The card then reports what happened, for example "3 applied, 1 changed meanwhile". A task that someone changed after Iris made the card is left as it is, and the card lists it, so you can ask Iris again.

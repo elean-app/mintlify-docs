@@ -1,0 +1,47 @@
+---
+title: "Team"
+sidebarTitle: "Team"
+description: "Invite people to your workspace, change their roles and remove them."
+---
+
+**Workspace Settings → Team** lists everyone in the workspace with their role. Use **Filter members** to search, and **Sort** to order by **Name** or **Recently joined**.
+
+<Frame>
+  <img src="/images/guides/ws-team.webp" alt="Team settings with the member list, an open invite form with an email and the Member role, and two pending invitations" />
+</Frame>
+
+## Invite someone
+
+<Steps>
+  <Step title="Open the invite form">
+    Click **Invite member**.
+  </Step>
+  <Step title="Enter the email and role">
+    Type the person's email address and pick a role. **Member** is preselected.
+  </Step>
+  <Step title="Send it">
+    Click **Send invite**. The person gets an email with a link to join.
+  </Step>
+</Steps>
+
+You need **Invite members**. Only the workspace owner can invite someone as Owner.
+
+Invitations you sent appear under **Pending invitations** until they're accepted. An invitation expires after 7 days. To cancel one, open its **⋯** menu and click **Revoke invitation**. The link stops working right away.
+
+<Note>
+  A person can only belong to one workspace. If the email already belongs to someone in another workspace, elean can't invite them.
+</Note>
+
+## Change a member's role
+
+Open the member's **⋯** menu, click **Change Role**, pick the new role and confirm with **Change Role**. You need **Change member roles**.
+
+- Nobody can change the workspace owner's role.
+- Only the workspace owner can give someone the Owner role.
+- Everyone else can only change people whose role ranks below their own, and only to a role below their own.
+
+## Remove a member
+
+Open the member's **⋯** menu and click **Remove**. They lose access right away; their tasks and comments stay. You need **Remove members**. The workspace owner can't be removed.
+
+**Copy user ID** in the same menu copies the person's ID, which is useful for the API.

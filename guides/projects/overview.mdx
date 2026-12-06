@@ -1,0 +1,80 @@
+---
+title: "Projects"
+sidebarTitle: "Overview"
+description: "Create projects, find and favorite them, and open their views."
+---
+
+A project holds a team's tasks, statuses, cycles and settings. Every project has a **Project Key** that prefixes its task IDs, so tasks in a project with the key `WEB` are `WEB-1`, `WEB-2`, and so on.
+
+## Create a project
+
+<Steps>
+  <Step title="Open the form">
+    Click **New Project** on the **Browse** page, or the **+** next to **Projects** in the sidebar.
+  </Step>
+  <Step title="Fill in the details">
+    Pick an icon and color, then enter the project name. elean fills in the slug and key from the name. You can change both before you create the project.
+  </Step>
+  <Step title="Create it">
+    Click **Create Project**.
+  </Step>
+</Steps>
+
+<Frame>
+  <img src="/images/guides/pc-create-project.webp" alt="The Create New Project form with an icon, name, slug, project key, leader and description filled in" />
+</Frame>
+
+| Field | What it does |
+| --- | --- |
+| **Project Icon** | Icon and color shown in the sidebar and project list. |
+| **Project Name** | Required. |
+| **Project Slug** | The project's address, shown after `/your-workspace/`. At least 3 characters, unique in the workspace. |
+| **Project Key** | 2–4 letters or digits, used for task IDs. Unique in the workspace. It can't be changed after creation. |
+| **Project Leader** | Optional. The leader manages the project and is added as a member. |
+| **Project Description (Optional)** | A short description. |
+| **Public** / **Private** | Who in the workspace can see the project. See [Change who can see a project](/guides/projects/settings#change-who-can-see-a-project). |
+
+You become a member of the project you create. New projects start with the default statuses, and the first project in a workspace also gets a few example tasks.
+
+You need the **Create projects** permission. Owners, Admins and Members have it by default.
+
+### Project limits
+
+| Plan | Projects |
+| --- | --- |
+| Free | 10 |
+| Pro | Unlimited |
+| Business | Unlimited |
+
+Every project in the workspace counts toward the limit, including completed and archived ones. When you reach it, the form shows an **Upgrade Plan** button instead.
+
+## Browse projects
+
+Go to **Projects → Browse** in the sidebar to see every project you can access. Search by name or key. Projects are grouped:
+
+| Group | What's in it |
+| --- | --- |
+| **Your projects** | Projects you're a member of. |
+| **Other projects** | Public projects you can join. Click **Join** to become a member. |
+| **Private** | Private projects you're not a member of. You can see them but not open them. Ask the project lead or a workspace admin for access. |
+| **Completed** | Projects with the status **Done**. |
+| **Archived** | Archived projects. |
+
+Each row shows the project's **Active cycle**, the tasks assigned to you (**Mine**), **Open** and **Overdue** counts, the **Lead** and **Health**.
+
+### Favorites
+
+The sidebar lists the projects you're a member of. To pin one to the top, hover over it, click **⋯** and choose **Add to favorites**. It moves to the **Favorites** section. Choose **Remove from favorites** to unpin it.
+
+## Inside a project
+
+Expand a project in the sidebar to open its views:
+
+| View | What it shows |
+| --- | --- |
+| **Tasks** | The project's board and list. See [Tasks](/guides/tasks/create). |
+| **Cycles** | Cycles of this project and workspace-wide cycles. See [Cycles](/guides/cycles). |
+| **Insights** | Charts and stats for the project. See [Insights](/guides/insights). |
+| **Archive** | Archived tasks. Open it from the project's **⋯** menu → **Archive**. |
+
+In **Archive** you can search archived tasks, select them and click **Restore** to move them back to the board. Restoring needs the **Restore archived tasks** permission.
