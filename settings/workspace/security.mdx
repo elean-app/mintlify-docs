@@ -1,7 +1,7 @@
 ---
 title: "Security"
 sidebarTitle: "Security"
-description: "Require two-factor authentication, hide private projects and allow AI agent connections."
+description: "Require two-factor authentication, hide private projects, allow AI agent connections and turn Iris off."
 ---
 
 **Workspace Settings → Security** has workspace-wide policies. You need **Manage workspace settings**.
@@ -11,5 +11,6 @@ description: "Require two-factor authentication, hide private projects and allow
 | **Two-factor authentication (MFA)** | Requires everyone in the workspace to use an authenticator app when they sign in. Members without one are asked to set it up at their next sign-in. |
 | **Hide private projects from non-members** | Private projects are completely hidden from people who aren't members of them. |
 | **AI agent connections** | Lets members connect AI agents, such as Claude Code, with read and write access to projects and tasks. Off by default. See [MCP](/mcp/overview). |
+| **Iris** | Lets members use [Iris](/guides/iris/overview), the AI assistant. On by default. When you turn it off, Iris disappears for everyone: the sidebar item, `Ctrl`+`J`, the dock and **Improve Description**. Nothing from the workspace is sent to the AI model. The switch saves right away. An answer that is already streaming finishes. |
 
 To require MFA, set up an authenticator app on your own account first ([Account settings → Security](/settings/account#security)). Otherwise elean won't let you turn it on, so you can't lock yourself out.
