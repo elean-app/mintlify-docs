@@ -5,32 +5,30 @@ description: "Set up the statuses tasks move through, for new projects and for e
 icon: "circle-half-stroke"
 ---
 
-Every task has a status, like **Backlog**, **In Review** or **Done**. Each status belongs to one of three stages: **To Do**, **In Progress** or **Done**. You name the statuses and pick their colors. The stage decides what a status means to elean.
+Every task has a status, like **Backlog**, **In Review** or **Done**. Each status belongs to one of five stages: **Backlog**, **Not started**, **Started**, **Done** or **Canceled**. You name the statuses and pick their colors. The stage decides what a status means to elean.
 
 ## Stages
 
 | Stage | What it means |
 | --- | --- |
-| **To Do** | Work that hasn't started. New subtasks start in the first To Do status. |
-| **In Progress** | Work that's underway. |
+| **Backlog** | Work that isn't planned yet. It's open, but never overdue, gets no due date reminders and stays out of [My Tasks](/guides/my-tasks) until you ask for it. A new task starts in the project's first Backlog status. |
+| **Not started** | Planned work that hasn't started. |
+| **Started** | Work that's underway. |
 | **Done** | Finished work. Moving a task into a Done status marks it completed, and moving it out reopens it. |
+| **Canceled** | Work you decided not to do. It's closed like Done, but it doesn't count toward progress in projects, cycles and Insights, so canceling a task never lowers progress. |
 
-Each stage needs at least one status. Your tasks that reached Done in the last 7 days show under **Recently done** in [My Tasks](/guides/my-tasks). Only Done tasks are archived automatically (see [Tasks](/guides/tasks/move-archive-delete#archive-restore-and-delete)).
+Each stage needs at least one status. A new project starts with one status per stage. Your tasks that reached Done or Canceled in the last 7 days show under **Recently done** in [My Tasks](/guides/my-tasks). Done and Canceled tasks are archived automatically (see [Tasks](/guides/tasks/move-archive-delete#archive-restore-and-delete)).
 
-## Statuses for new projects
+Statuses belong to a project. There is no workspace-wide set: each project is created with its own five and changes them in its settings.
 
-**Workspace Settings → Statuses** holds the starting set, under the heading **Task Statuses**. A new project gets a copy of these statuses when it's created. Existing projects keep their own, so changing the starting set never changes a project that already exists.
-
-A new workspace starts with **To Do**, **In Progress**, **Ready for Review**, **Reviewed** and **Done**.
-
-Anyone with the **View workspace settings** permission can see the starting set. Changing it needs **Manage workspace settings** (Owners and Admins by default). You add, edit, reorder and delete statuses here the same way as in a project, described below.
+The **Public roadmap** never shows Backlog or Canceled tasks or statuses.
 
 ## Change a project's statuses
 
-Open the project's settings (hover over the project in the sidebar, click **⋯** and choose **Settings**), then choose **Task Statuses**. Statuses are grouped by stage.
+Open the project's settings (hover over the project in the sidebar, click **⋯** and choose **Settings**), then choose **Task Statuses**. Statuses are grouped by stage, in the order Backlog, Not started, Started, Done, Canceled.
 
 <Frame>
-  <img src="/images/guides/ta-statuses.webp" alt="Task Statuses settings with Backlog and Todo under To Do, In Progress, In Review and QA under In Progress, and Done and Released under Done" />
+  <img src="/images/guides/ta-statuses.webp" alt="Task Statuses settings with five stage groups: Backlog (Backlog, Ideas), Not started (To Do), Started (In Progress, In Review, QA), Done (Done, Released) and Canceled (Canceled, Won't do)" />
 </Frame>
 
 You need the **Manage statuses** permission to change a project's statuses. Owners and Admins have it by default.
@@ -57,10 +55,12 @@ Click **⋯** next to the status, choose **Edit status**, change the name or col
 
 Drag a status by its handle to reorder it within its stage, or drop it into another stage to move it there. Every task in that status moves with it.
 
-When the move goes into or out of **Done**, elean asks you to confirm first, because it changes the tasks:
+When the move goes into or out of **Done** or **Canceled**, elean asks you to confirm first, because it changes the tasks:
 
 - Into **Done**: its tasks are marked as completed.
-- Out of **Done**: its tasks are reopened and lose their completion date.
+- Into **Canceled**: its tasks are closed as canceled and stop counting toward progress.
+- From **Canceled** to **Done**: its tasks count as completed today and toward progress again.
+- Out of a closed stage: its tasks are reopened and lose their completion date.
 
 The last status in a stage can't be moved or deleted. elean shows **Each stage needs at least one status.**
 
@@ -82,9 +82,9 @@ The last status in a stage can't be moved or deleted. elean shows **Each stage n
 
 | Place | How statuses are used |
 | --- | --- |
-| Board | One column per status, in stage order. Drag a card to another column to change its status. Turn off **Show empty columns** in **Display** to hide statuses with no tasks. |
+| Board | One column per status, in stage order, Backlog first. Drag a card to another column to change its status. Turn off **Show empty columns** in **Display** to hide statuses with no tasks. |
 | List | One group per status when **Grouping** is set to **Status**. |
-| [My Tasks](/guides/my-tasks) | Your tasks that reached a Done status in the last 7 days appear under **Recently done**. |
+| [My Tasks](/guides/my-tasks) | Your tasks that reached a Done or Canceled status in the last 7 days appear under **Recently done**. Backlog tasks are left out. |
 | [GitHub](/integrations/github) | Workflow rules move tasks to a status you pick. Deleting a status also removes the rules that move tasks to it. |
 
 The status picker on a task and the right-click menu list the statuses of the task's project. **Move to project** lists the statuses of the project you move the task to.
