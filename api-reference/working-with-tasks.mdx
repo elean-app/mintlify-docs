@@ -12,13 +12,15 @@ Endpoints that take a `taskId` accept either the task's UUID or its human-readab
 
 Each project has its own statuses. Get them with [List statuses](/api-reference/statuses/list-statuses) and pass an `id` as `statusId`.
 
-Every status belongs to a stage, returned as `category`: `todo`, `in_progress`, or `done`. Filter tasks by a single status with `statusId`, or by stage with `status`. When you send both, `statusId` wins.
+Every status belongs to a stage, returned as `category`: `backlog`, `todo`, `in_progress`, `done`, or `canceled`. Filter tasks by a single status with `statusId`, or by stage with `status`. When you send both, `statusId` wins.
 
-If you create a task without `statusId`, it gets the first status in the `todo` stage.
+If you create a task without `statusId`, it gets the project's first status in the `backlog` stage.
+
+Tasks in `done` and `canceled` are closed. `canceled` tasks don't count toward progress, and `backlog` tasks are never overdue. Public roadmaps leave out `backlog` and `canceled`.
 
 ## Priority
 
-`priority` is one of `none`, `low`, `medium`, `high`, or `urgent`. New tasks default to `medium`.
+`priority` is one of `none`, `low`, `medium`, `high`, or `urgent`. New tasks default to `none`, shown as **No priority** in elean. Send `none` to clear a priority.
 
 ## Descriptions and comments
 

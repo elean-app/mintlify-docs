@@ -22,7 +22,7 @@ A task is one piece of work in a project. It has a title, a description, a statu
 
 To create a task straight into a status, click **+** at the top of a board column, or **New Task** at the bottom of it. The List view has the same buttons on each status group.
 
-In the **Create New Task** dialog, a new task starts in the project's first status with **Low** priority.
+In the **Create New Task** dialog, a new task starts in the project's first **Backlog** status with **No priority**.
 
 You need the **Create tasks** permission. Owners, Admins and Members have it by default.
 
@@ -39,13 +39,13 @@ If you move a task to another project, it gets a new ID in that project. See [Mo
 Open a task to see its fields in a row under the title. Click any field to change it.
 
 <Frame>
-  <img src="/images/guides/ta-task-detail.webp" alt="A task page with status, priority, assignees, due date, cycle, labels and subtask progress under the title, then the description, three subtasks and a comment that mentions a teammate" />
+  <img src="/images/guides/ta-task-detail.webp" alt="A task page with status, priority, assignee, due date, cycle, labels and subtask progress under the title, then the description, three subtasks and a comment that mentions a teammate" />
 </Frame>
 
 | Field | What it holds |
 | --- | --- |
 | **Status** | Where the task is in the project's workflow. The statuses come from the project (see [Statuses](/guides/statuses)). |
-| **Priority** | **Low**, **Medium**, **High** or **Urgent**. These four are fixed. |
+| **Priority** | **No priority** (the default), **Low**, **Medium**, **High** or **Urgent**. These are fixed. |
 | **Assigned to** | Up to 5 people. Only members of the project can be assigned. |
 | **Due Date** | A calendar day, without a time. Reminders before and after it are set per project (see [Projects](/guides/projects/overview)). |
 | **Cycle** | The cycle the task is planned for (see [Cycles](/guides/cycles)). |
@@ -82,7 +82,7 @@ Write in **Add a comment...** and click **Comment**, or press `Ctrl`+`Enter` (`â
 
 ### Activity
 
-The **Activity** section at the bottom lists every change to the task: who changed the status, priority, assignees, labels, due date, title or description, and when. Moves between projects, archiving and links from GitHub show up there too.
+The **Activity** section at the bottom lists every change to the task: who changed the status, priority, assignees, labels, due date, title or description, and when. Moves between projects, changes of cycle, archiving and restoring (including when a project archives a task on its own, which shows as **Archived automatically**), subtask links, and links from GitHub show up there too. When a status changes because the workflow changed, for example a status moved to another stage, the entry reads "moved status Review to Done". Changes made by the system are shown as **Elean**.
 
 ## Duplicate a task
 

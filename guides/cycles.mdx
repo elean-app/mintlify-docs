@@ -11,7 +11,7 @@ A cycle is a time-boxed iteration, like a sprint. It has a name, optional start 
 
 | Page | What it shows |
 | --- | --- |
-| **Workspace → Cycles** in the sidebar | Every cycle you can see, across all projects. Filter by project or **Workspace-wide** with the **All projects** menu. |
+| **Cycles** under **Work** in the sidebar | Every cycle you can see, across all projects. Filter by project or **Workspace-wide** with the **All projects** menu. |
 | A project's **Cycles** view | Cycles of that project plus workspace-wide cycles. |
 
 Cycles of private projects you can't open are hidden from both pages.
@@ -20,7 +20,7 @@ Cycles of private projects you can't open are hidden from both pages.
   <img src="/images/guides/pc-cycles.webp" alt="The workspace Cycles page with active, upcoming and completed cycles, each showing project, progress, dates, timeline and lead" />
 </Frame>
 
-Cycles are grouped into **Active**, **Upcoming** and **Completed**. Each row shows the **Project**, **Progress** (done tasks out of all tasks in the cycle), **Dates**, **Timeline** (days left, or how long until it starts) and **Lead**. **Completed** is collapsed by default.
+Cycles are grouped into **Active**, **Upcoming** and **Completed**. Each row shows the **Project**, **Progress** (done tasks out of all tasks in the cycle, not counting canceled ones), **Dates**, **Timeline** (days left, or how long until it starts) and **Lead**. **Completed** is collapsed by default.
 
 ## Create a cycle
 
@@ -38,7 +38,7 @@ Cycles are grouped into **Active**, **Upcoming** and **Completed**. Each row sho
 
 | Field | What it does |
 | --- | --- |
-| **Cycle Icon** | Icon and color for the cycle. |
+| **Cycle Icon** | An emoji, an icon or the first letter of the name, on a tile in the cycle's color. It uses the same picker as projects. |
 | **Name** | Required. |
 | **Status** | **Upcoming** (default), **Active** or **Completed**. Decides which group the cycle is in. |
 | **Start date** / **End date** | Optional. The end date can't be before the start date. Without both dates there's no timeline, pace or burn-up. |
@@ -73,7 +73,7 @@ Click a cycle to open its overview. The header shows its status, project, dates 
 
 | Stat | What it shows |
 | --- | --- |
-| **Progress** | Share of tasks that are done, split into done, in progress and to do. |
+| **Progress** | Share of tasks that are done, split into done, in progress and not started. Canceled tasks aren't counted. |
 | **Time elapsed** | How much of the cycle's time has passed and how many days are left. Upcoming cycles show **Starts in**, completed ones show **Ended**. |
 | **Pace** | **On track**, **At risk** or **Behind**, with a forecast of when the work will be done at the current pace. Completed cycles show **Finished** or **Unfinished**. |
 | **In progress** | Tasks in progress, and how many are still to do. |
@@ -84,7 +84,7 @@ Below the stats:
 - **Burn-up** compares done work with the cycle's scope, an ideal line and a forecast. It needs a start and end date.
 - **Needs attention** lists tasks that are overdue, stale or unassigned.
 - **Workload** shows open tasks per person, by priority.
-- **Tasks** lists the cycle's tasks, grouped by stage (In Progress, To Do, Done).
+- **Tasks** lists the cycle's tasks, grouped by stage (Backlog, Not started, Started, Done, Canceled).
 
 ### Behind schedule
 

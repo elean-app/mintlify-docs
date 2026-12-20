@@ -7,13 +7,17 @@ icon: "tag"
 
 Labels are tags like **Bug** or **Design** that you add to tasks to sort and filter them. They belong to the workspace, so the same label works across projects. Each label is available in all projects or only in the projects you choose.
 
-You manage labels in **Workspace Settings → Labels**. You need the **Manage workspace settings** permission to open this page. Owners and Admins have it by default.
+You manage labels in **Workspace Settings → Labels**. You need **Create labels** or **Manage labels** to open this page. Owners and Admins have both. Members have **Create labels**, so they can add labels but not rename or delete them. There is no limit on the number of labels, on any plan.
 
 <Frame>
   <img src="/images/guides/ta-labels.webp" alt="Labels settings with seven labels, the Design label open for editing and its project picker showing Website and Mobile App selected" />
 </Frame>
 
 ## Create a label
+
+You can create a label in Settings, or from a task without leaving it.
+
+### In Settings
 
 <Steps>
   <Step title="Open the form">
@@ -30,11 +34,23 @@ You manage labels in **Workspace Settings → Labels**. You need the **Manage wo
   </Step>
 </Steps>
 
+To add several labels in a row, turn on **Create more** in the form. After each label the form stays open with an empty name, ready for the next one. It keeps the projects you chose and goes back to the default color. **Create more** is off every time you open the form. Press `Esc` or click **Cancel** to close it.
+
+Label names are unique in a workspace, ignoring upper and lower case: **bug** and **Bug** are the same name. If the name is taken, the form says so under the name field. The name of a deleted label is free again.
+
 Each row shows where the label is available: **All projects**, the names of up to two chosen projects, or a count such as **3 projects**. Hover over the count to see the names.
+
+### From a task
+
+In a task's **Labels** picker, type a name that doesn't exist yet and choose **Create "name"** (or press `Enter`). The label is created for all projects in the default color and added to the task. The picker stays open, so you can type the next name and press `Enter` again. The same works in the **Create New Task** dialog.
+
+In the right-click menu of a task on a board, List, My Tasks or a cycle, choose **Labels**, type in the search box and choose **Create "name"**. `Enter` picks the first match, or creates the label when nothing matches.
+
+You need **Create labels** for this. To change a label's color or projects afterwards, use **Workspace Settings → Labels**.
 
 ## Edit a label
 
-Click **⋯** next to the label and choose **Edit**. Change the name, the color or the projects, then click **Save**.
+You need **Manage labels**. Click **⋯** next to the label and choose **Edit**. Change the name, the color or the projects, then click **Save**.
 
 ## Copy a label ID
 
@@ -42,17 +58,7 @@ Click **⋯** next to the label and choose **Copy label ID**. You need the ID wh
 
 ## Delete a label
 
-Click **⋯** next to the label, choose **Delete** and confirm with **Delete label**. The label is removed from every task that uses it. You can't undo this.
-
-## Plan limits
-
-| Plan | Labels per workspace |
-| --- | --- |
-| Free | 15 |
-| Pro | 75 |
-| Business | Unlimited |
-
-When you reach the limit, elean shows **You've reached your plan's label limit. Upgrade to add more.** Delete a label you no longer need, or upgrade in **Workspace Settings → Billing**.
+You need **Manage labels**. Click **⋯** next to the label, choose **Delete** and confirm with **Delete label**. The label is removed from every task that uses it, and the task's Activity doesn't record the removal. You can't undo this.
 
 ## Add labels to tasks
 
@@ -64,6 +70,6 @@ A task can have any number of labels. Only labels available in the task's projec
 | Task page or quick view | Click the **Labels** field under the title. |
 | Board, List or My Tasks | Right-click the task and choose **Labels**. |
 
-Anyone who can edit tasks can add and remove labels. Creating labels always happens in **Workspace Settings → Labels**.
+Anyone who can edit tasks can add and remove labels. See [Create a label](#from-a-task) for creating one on the spot.
 
 To see only tasks with certain labels, use **Filters → Labels** on a project's board or List. **No labels** finds tasks without any. See [Tasks](/guides/tasks/views#board-and-list) for more on filters.

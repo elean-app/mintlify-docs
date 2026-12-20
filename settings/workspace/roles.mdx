@@ -39,8 +39,17 @@ Permissions are grouped into **Members**, **Projects**, **Tasks**, **Settings**,
 | Members | **View members**, **Invite members**, **Remove members**, **Change member roles** |
 | Projects | **View projects**, **Create projects**, **Manage projects** |
 | Tasks | **View tasks**, **Create tasks**, **Edit tasks**, **Delete tasks**, **Archive tasks**, **Restore archived tasks** |
-| Settings | **View workspace settings**, **Manage workspace settings** |
+| Settings | **View workspace settings**, **Manage workspace settings**, **Create labels**, **Manage labels** |
 | Billing | **View billing**, **Manage billing** |
 | Features | **Manage statuses**, **Manage roles**, **Manage cycles**, **Manage integrations** |
+
+**Create labels** lets someone add labels. **Manage labels** lets them rename, recolor and delete labels. Members have **Create labels** by default. See [Labels](/guides/labels).
+
+## Who can change roles
+
+Only the Owner is exempt from these two rules. Everyone else who can manage roles, invite members or change member roles is limited:
+
+- **Roles below yours.** You can edit, rename, delete, invite with or assign only roles that rank below your own. Custom roles rank below Member, so someone with a custom role can only hand out Viewer or other custom roles.
+- **Permissions you hold.** You can turn a permission on for a role only if your own role has it. Inviting someone with, or assigning, a role that carries a permission you don't have isn't allowed either. Permissions a role already had can stay.
 
 To rename a custom role, open its **⋯** menu in the list and click **Edit**. To delete it, click **Delete**, choose the role its members move to under **Move members to**, and confirm with **Delete role**.
